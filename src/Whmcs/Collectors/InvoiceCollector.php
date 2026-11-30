@@ -52,11 +52,10 @@ class InvoiceCollector extends BaseInvoiceCollector
      * the complete phase.
      *
      * @param \Siel\Acumulus\Data\Invoice $acumulusObject
-     *
-     * @noinspection PhpMissingParentCallCommonInspection
      */
     protected function collectLogicFields(AcumulusObject $acumulusObject, PropertySources $propertySources): void
     {
+        parent::collectLogicFields($acumulusObject, $propertySources);
         $acumulusObject->metadataSet(Meta::ProductPricesIncludeVat, $this->productPricesIncludeTax());
     }
 

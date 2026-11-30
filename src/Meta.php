@@ -86,6 +86,9 @@ interface Meta
      */
     public const InvoicePricesIncludeVat = 'meta-invoice-prices-include-vat';
 
+    // Shop order linked to this source (if existing and different).
+    public const ShopOrderId = 'meta-shop-order-id';
+
     // Shop invoice linked to this source (if existing).
     public const ShopInvoiceId = 'meta-shop-invoice-id';
     public const ShopInvoiceReference = 'meta-shop-invoice-reference';

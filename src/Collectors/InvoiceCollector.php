@@ -115,6 +115,18 @@ class InvoiceCollector extends Collector
         $this->collectLines($acumulusObject, $propertySources);
     }
 
+    protected function collectLogicFields(AcumulusObject $acumulusObject, PropertySources $propertySources): void
+    {
+        parent::collectLogicFields($acumulusObject, $propertySources);
+        if (!$acumulusObject->metadataExists(Meta::ShopOrderId)) {
+            /** @var Source $source */
+            $source = $propertySources['source'];
+            if ($source->getType() !== Source::Order) {
+                $acumulusObject->metadataSet(Meta::ShopOrderId, $source->getOrder()->getId());
+            }
+        }
+    }
+
     protected function collectCustomer(PropertySources $propertySources): Customer
     {
         /** @var \Siel\Acumulus\Collectors\CustomerCollector $customerCollector */

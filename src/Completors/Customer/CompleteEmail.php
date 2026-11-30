@@ -30,7 +30,7 @@ class CompleteEmail extends BaseCompletorTask
         // Check email address.
         if (empty($acumulusObject->email)) {
             $acumulusObject->email = $this->configGet('emailIfAbsent');
-            $acumulusObject->addMessage(Message::create($this->t('message_warning_no_email'), Severity::Warning, 801));
+            $acumulusObject->addMessage(Message::create($this->t('message_warning_no_email'), Severity::Warning, 819));
         } else {
             $email = $acumulusObject->email;
             // Look for multiple addresses, but do not mistake a comma in a

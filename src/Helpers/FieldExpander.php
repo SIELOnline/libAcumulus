@@ -186,6 +186,8 @@ use function strlen;
  *
  * FieldExpander will not throw on non-existing properties or methods but return null and
  * will try to prevent non-fatal error or warning messages from being logged.
+ *
+ * TODO: should we check for methods containng set, add, remove, delete, ... (others?)?
  */
 class FieldExpander
 {

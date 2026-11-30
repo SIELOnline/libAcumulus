@@ -10,6 +10,8 @@ Features:
   cache issues.
 
 Bugs:
+- ALL: An invoice with variant/option lines could be sent as concept with the warning
+  message "801: Slechts 1 v/d 3 bedragen ...".
 - MA: AcumulusEntryManager failed to recognise empty entries.
 - MA, minor: on credit memos the product name of the configurable products was mentioned,
   not the product name of the (single simple) variant.

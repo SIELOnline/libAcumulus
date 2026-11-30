@@ -12,6 +12,7 @@ use Siel\Acumulus\Helpers\Number;
 use Siel\Acumulus\Helpers\Severity;
 use Siel\Acumulus\Meta;
 
+use function in_array;
 use function sprintf;
 
 /**
@@ -41,7 +42,12 @@ use function sprintf;
  *   "vat amount" (and their precision) are known.
  * - If 2 out of 3 are available, the 3rd will be set (as well as Meta::FieldsCalculated).
  * - If only 1 amount is available a warning will be added to the line, unless it is a
- *   completor or strategy line.
+ *   completor or strategy line, or a child line that will either be merged with its
+ *   parent or receive info from it.
+ *
+ * Also note that this Completor is called multiple times, the first time quite early in
+ * the completor process, on a moment we should probably not yet set a warning about not
+ * enough data.
  */
 class CompleteVatRange extends RecursiveLineCompletor
 {
@@ -90,7 +96,11 @@ class CompleteVatRange extends RecursiveLineCompletor
     {
         $countSet = (int) $this->exSet + (int) $this->incSet + (int) $this->vatSet;
         if ($countSet <= 1) {
-            if ($line->metadataGet(Meta::VatRateSource) !== VatRateSource::Completor && !$line->metadataGet(Meta::StrategySplit)) {
+            // Not sure if the value might be VatRateSource::Child, but it might be
+            // VatRateSource::Parent (with "empty" child lines [SIEL #264667]).
+            if (!in_array($line->metadataGet(Meta::VatRateSource), [VatRateSource::Completor, VatRateSource::Parent, VatRateSource::Child], true)
+                && !$line->metadataGet(Meta::StrategySplit)
+            ) {
                 $line->addMessage(
                     Message::create(
                         sprintf($this->t('message_warning_only_1_filled'), $this->t('amount_ex'), $this->t('amount_inc'), $this->t('amount_vat')),

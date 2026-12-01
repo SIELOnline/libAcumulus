@@ -33,9 +33,7 @@ trait FormHandlingTrait
                     $field['fields'] = $this->removeHiddenFields($field['fields'], $hiddenFields);
                 } elseif ($field['type'] === 'checkbox') {
                     // Remove individual checkboxes that are in the $hiddenFields list.
-                    $field['options'] = array_filter($field['options'], static function ($optionId) use ($hiddenFields) {
-                        return !in_array($optionId, $hiddenFields, true);
-                    }, ARRAY_FILTER_USE_KEY);
+                    $field['options'] = array_filter($field['options'], static fn($optionId) => !in_array($optionId, $hiddenFields, true), ARRAY_FILTER_USE_KEY);
                 }
                 $result[$id] = $field;
             }

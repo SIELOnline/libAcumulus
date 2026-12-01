@@ -25,8 +25,6 @@ use Siel\Acumulus\Fld;
 use Siel\Acumulus\Helpers\Number;
 use Siel\Acumulus\Helpers\Translator;
 use Siel\Acumulus\Meta;
-
-use function get_class;
 use function sprintf;
 
 /**
@@ -106,7 +104,7 @@ abstract class CompletorStrategyBase
      */
     public function getName(): string
     {
-        $nsClass = $this::class;
+        $nsClass = static::class;
         return substr($nsClass, strrpos($nsClass, '\\') + 1);
     }
 
@@ -241,9 +239,7 @@ abstract class CompletorStrategyBase
 
         // Sort high to low.
         // @todo: filter non used vat rates (count === 0)?
-        usort($this->vatBreakdown, static function ($a, $b) {
-            return $b['count'] <=> $a['count'];
-        });
+        usort($this->vatBreakdown, static fn($a, $b) => $b['count'] <=> $a['count']);
     }
 
     /**

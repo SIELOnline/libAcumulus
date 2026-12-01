@@ -188,9 +188,7 @@ abstract class InvoiceManager
         }
         $list = array_intersect(...$lists);
         if (array_key_exists('statuses', $filter)) {
-            $list = array_filter($list, static function (Source $item) use ($filter) {
-                return array_key_exists($item->getStatus(), $filter['statuses']);
-            });
+            $list = array_filter($list, static fn(Source $item) => array_key_exists($item->getStatus(), $filter['statuses']));
         }
         return $list;
     }

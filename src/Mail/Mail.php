@@ -476,9 +476,7 @@ abstract class Mail
 
     protected function replacePlaceholders(array $phrases): array
     {
-        return array_map(function (string $phrase) {
-            return strtr($phrase, $this->translatedPlaceholders);
-        }, $phrases);
+        return array_map(fn(string $phrase) => strtr($phrase, $this->translatedPlaceholders), $phrases);
     }
 
     /**

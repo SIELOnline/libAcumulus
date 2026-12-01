@@ -115,9 +115,7 @@ class Mappings
     public function save(array $mappings): bool
     {
         // Remove entries with incorrect keys.
-        $mappings = array_filter($mappings, static function (string $key) {
-            return in_array($key, Mappings::validDataTypes, true);
-        }, ARRAY_FILTER_USE_KEY);
+        $mappings = array_filter($mappings, static fn(string $key) => in_array($key, Mappings::validDataTypes, true), ARRAY_FILTER_USE_KEY);
         // $mappings should first be used to replace AND filter the currently stored
         // user-defined mappings (an empty value passed in $mappings indicates to clear
         // any override, not to define empty for the mapping).

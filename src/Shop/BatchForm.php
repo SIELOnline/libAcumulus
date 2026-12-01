@@ -405,9 +405,7 @@ class BatchForm extends Form
 
     protected function getInvoiceSourceReferenceList(array $sources): string
     {
-        $result = array_map(static function ($invoiceSource) {
-            return $invoiceSource->getReference();
-        }, $sources);
+        $result = array_map(static fn($invoiceSource) => $invoiceSource->getReference(), $sources);
         return implode(', ', $result);
     }
 

@@ -308,15 +308,11 @@ class AboutForm
 
             /** @var @noinspection PhpUnhandledExceptionInspection */
             $today = date_format(new DateTimeImmutable(), 'Y-m-d');
-            $mySupportItems = array_filter($mySupportItems, static function ($mySupportItem) use ($today) {
-                return $mySupportItem['enddate'] >= $today;
-            });
+            $mySupportItems = array_filter($mySupportItems, static fn($mySupportItem) => $mySupportItem['enddate'] >= $today);
             if (count($mySupportItems) === 0) {
                 $proSupportList[] = $this->t('no_more_pro_support');
             } else {
-                usort($mySupportItems, static function ($a, $b) {
-                    return [$a['startdate'], $a['location']] <=> [$b['startdate'], $b['location']];
-                });
+                usort($mySupportItems, static fn($a, $b) => [$a['startdate'], $a['location']] <=> [$b['startdate'], $b['location']]);
                 foreach ($mySupportItems as $mySupportItem) {
                     $proSupportList[] = sprintf(
                         $this->t('pro_support_line'),
@@ -434,11 +430,9 @@ class AboutForm
     public function getMyData(null|bool|string $accountStatus): null|bool|string|array
     {
         static $myData = null;
-        if ($myData === null) {
-            $myData = $accountStatus === true
-                ? $this->getAcumulusApiClient()->getMyAcumulus()->getMainAcumulusResponse()
-                : $accountStatus;
-        }
+        $myData ??= $accountStatus === true
+            ? $this->getAcumulusApiClient()->getMyAcumulus()->getMainAcumulusResponse()
+            : $accountStatus;
         return $myData;
     }
 }

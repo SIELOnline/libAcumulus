@@ -227,9 +227,7 @@ abstract class Source extends BaseSource
         }
         $result = $this->orderTotalLines;
         if (!empty($code)) {
-            $result = array_filter($this->orderTotalLines, static function ($line) use ($code) {
-                return is_string($code) ? $line['code'] === $code : in_array($line['code'], $code, true);
-            });
+            $result = array_filter($this->orderTotalLines, static fn($line) => is_string($code) ? $line['code'] === $code : in_array($line['code'], $code, true));
         }
         return $result;
     }

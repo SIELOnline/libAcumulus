@@ -159,9 +159,7 @@ class MetadataValue
             if ($recursionLevel > 4) {
                 $result = get_debug_type($value);
             } else {
-                $result = array_map(function ($singleValue) use ($recursionLevel) {
-                    return $this->simplifyValue($singleValue, $recursionLevel + 1);
-                }, $value);
+                $result = array_map(fn($singleValue) => $this->simplifyValue($singleValue, $recursionLevel + 1), $value);
             }
         } else {
             // $value is null, a scalar (but not a string), or an object: add as is.

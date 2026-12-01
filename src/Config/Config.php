@@ -96,30 +96,21 @@ class Config
     public const TriggerCreditNoteEvent_Create = 1;
 
     public const Mappings = 'mappings';
-
-    private ConfigStore $configStore;
-    private ShopCapabilities $shopCapabilities;
     /** @var callable */
     private $getConfigUpgradeInstance;
-    private Environment $environment;
-    protected Log $log;
     protected array $keyInfo;
     protected bool $isConfigurationLoaded;
     protected bool $isUpgrading;
     protected array $values;
 
     public function __construct(
-        ConfigStore $configStore,
-        ShopCapabilities $shopCapabilities,
+        private readonly ConfigStore $configStore,
+        private readonly ShopCapabilities $shopCapabilities,
         callable $getConfigUpgrade,
-        Environment $environment,
-        Log $log
+        private readonly Environment $environment,
+        protected Log $log
     ) {
-        $this->configStore = $configStore;
-        $this->shopCapabilities = $shopCapabilities;
         $this->getConfigUpgradeInstance = $getConfigUpgrade;
-        $this->environment = $environment;
-        $this->log = $log;
 
         $this->isConfigurationLoaded = false;
         $this->values = [];
@@ -644,9 +635,7 @@ class Config
     protected function getConfigDefaults(): array
     {
         $result = $this->getKeyInfo();
-        return array_map(static function ($item) {
-            return $item['default'];
-        }, $result);
+        return array_map(static fn($item) => $item['default'], $result);
     }
 
     /**

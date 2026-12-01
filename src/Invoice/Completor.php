@@ -1464,9 +1464,7 @@ class Completor
         }
         $result = $this->vatRatesCache[$cacheKey];
         if ($region !== Api::Region_NotSet) {
-            $result = array_filter($result, static function ($value) use ($region) {
-                return (int) $value[Fld::CountryRegion] === $region;
-            });
+            $result = array_filter($result, static fn($value) => (int) $value[Fld::CountryRegion] === $region);
         }
         return $result;
     }

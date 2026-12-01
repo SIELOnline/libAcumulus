@@ -128,9 +128,7 @@ class CompletorStrategyLines
         $result[] = "$namespace\\SplitNonMatchingLine";
         $result[] = "$namespace\\TryAllVatRatePermutations";
 
-        usort($result, static function ($class1, $class2) {
-            return $class1::$tryOrder - $class2::$tryOrder;
-        });
+        usort($result, static fn($class1, $class2) => $class1::$tryOrder - $class2::$tryOrder);
         return $result;
     }
 

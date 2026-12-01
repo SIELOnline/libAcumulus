@@ -26,7 +26,7 @@ use function is_array;
  */
 class AcumulusMagentoEmailMessage extends Message implements EmailMessageInterface
 {
-    private ?LoggerInterface $logger;
+    private readonly ?LoggerInterface $logger;
     protected Mailer $mailer;
 
     public function __construct(
@@ -264,9 +264,7 @@ class AcumulusMagentoEmailMessage extends Message implements EmailMessageInterfa
      */
     private function convertAddressListToAddressArray(array $addressList): array
     {
-        return array_map(function ($address) {
-            return new Address($this->sanitiseEmail($address->getAddress()), $address->getName());
-        }, $addressList);
+        return array_map(fn($address) => new Address($this->sanitiseEmail($address->getAddress()), $address->getName()), $addressList);
     }
 
     /**

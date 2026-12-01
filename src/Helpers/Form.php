@@ -145,7 +145,7 @@ abstract class Form extends MessageCollection
         $this->submittedValues = [];
         $this->fields = [];
 
-        $class = $this::class;
+        $class = static::class;
         $pos = strrpos($class, '\\');
         $class = $pos !== false ? substr($class, $pos + 1) : $class;
         $classParts = preg_split('/([[:upper:]][[:lower:]]+)/', $class, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);

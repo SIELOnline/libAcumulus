@@ -388,9 +388,7 @@ class Source extends BaseSource
         }
 
         // Return parents only (and orphaned children).
-        return array_filter($allItems, static function (Item $item): bool {
-            return $item->getParent() === null;
-        });
+        return array_filter($allItems, static fn(Item $item): bool => $item->getParent() === null);
     }
 
     public function getShippingLineInfos(): array

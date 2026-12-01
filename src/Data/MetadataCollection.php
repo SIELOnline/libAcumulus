@@ -128,8 +128,6 @@ class MetadataCollection
 
     public function toArray(): array
     {
-        return array_map(static function ($value) {
-            return $value->getApiValue();
-        }, $this->metadata);
+        return array_map(static fn($value) => $value->getApiValue(), $this->metadata);
     }
 }

@@ -206,21 +206,17 @@ class Customer extends AcumulusObject
     public function toArray(): array
     {
         if ($this->getMainAddressType() === AddressType::Invoice) {
-            $address = $this->getInvoiceAddress() ?? $this->getShippingAddress();
-            $altAddress = $this->getShippingAddress() ?? $this->getInvoiceAddress();
+            $address = $this->getInvoiceAddress();
+            $altAddress = $this->getShippingAddress();
         } else {
-            $altAddress = $this->getInvoiceAddress() ?? $this->getShippingAddress();
-            $address = $this->getShippingAddress() ?? $this->getInvoiceAddress();
+            $altAddress = $this->getInvoiceAddress();
+            $address = $this->getShippingAddress();
         }
-        $address = $address->toArray();
-        $altAddress = $altAddress->toArray();
-        $altAddressKeys = array_keys($altAddress);
-        array_walk($altAddressKeys, static function (&$value) {
-            $value = 'alt' . $value;
-        });
+        $address = $address?->toArray() ?? [];
+        $altAddress = $altAddress?->toArray() ?? [];
+        $altAddressKeys = array_map(static fn (string $value):string => 'alt' . $value, array_keys($altAddress));
         $altAddress = array_combine($altAddressKeys, $altAddress);
 
-        /** @noinspection PhpArithmeticTypeCheckInspection false positive */
         return $this->propertiesToArray() + $address + $altAddress + $this->metadataToArray();
     }
 

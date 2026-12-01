@@ -8,6 +8,8 @@ This file contains a historical overview of changes in our code.
 Features:
 - WC: Use the version of our own plugin to add to JS and CSS file requests, to prevent
   cache issues.
+- ALL: We do no longer emit the alt address fields of a customer when that alt address
+  equals the main address.
 
 Bugs:
 - WC(|ALL?): An invoice with variant/option lines could be sent as concept with the
@@ -23,8 +25,8 @@ Bugs:
 Refactorings:
 - Massive small changes made with the Rector tool.
 - MA: Converted LineCollector code to mappings where possible,
-- Allow child lines to be collected recursively like a main line is Colleted.
-- MA: Use new recursive child line collection.
+- Allow child lines to be collected (recursively) like a main line is Collected.
+- MA: Use this new recursive child line collection.
 - Allow Currency::convertAmount() to be called with null.
 - Number::castNumericValue(): changed again: do not cast numeric values with leading zeros
   (also not when starting with a '-') or starting with a '+'. Also do not cast degenerate

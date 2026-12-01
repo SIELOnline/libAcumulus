@@ -32,7 +32,7 @@ class CompleteAddresses extends BaseCompletorTask
      * Completes address data.
      *
      * @param \Siel\Acumulus\Data\Customer $acumulusObject
-     * @param int ...$args
+     * @param mixed ...$args
      *   Additional parameters: none
      */
     public function complete(AcumulusObject $acumulusObject, ...$args): void

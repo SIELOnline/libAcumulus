@@ -280,11 +280,7 @@ class Collector3rdPartyPluginSupport
         if (is_string($options)) {
             $options = (array) maybe_unserialize($options);
         } else {
-            array_walk($options, static function (&$value) {
-                if (is_string($value)) {
-                    $value = maybe_unserialize($value);
-                }
-            });
+            $options = array_map(static fn (mixed $value):mixed => maybe_unserialize($value), $options);
         }
 
         foreach ($options as $option) {

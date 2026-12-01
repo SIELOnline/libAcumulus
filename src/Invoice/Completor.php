@@ -65,7 +65,7 @@ class Completor
     protected static array $CorrectVatRateSources = [
         VatRateSource::Mapped,
         VatRateSource::No_Vat_Detected,
-        VatRateSource::Creator_Lookup,
+        VatRateSource::Collector_Logic,
         VatRateSource::Completor_Range,
         VatRateSource::Completor_Lookup,
         VatRateSource::Completor_Range_Lookup,

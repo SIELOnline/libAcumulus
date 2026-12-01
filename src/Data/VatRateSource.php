@@ -14,6 +14,12 @@ interface VatRateSource
 {
     /** Indicates that the vat rate came from a mapping. */
     public const Mapped = 'mapped';
+    /**
+     * Indicates that the vat rate was set during the collection phase, but not via a
+     * mapping. (Known uses: {@see \Siel\AcumulusMa2\Observer\AcumulusInvoiceCollectAfter::supportSisow()}
+     * and {@see \Siel\Acumulus\Joomla\HikaShop\Collectors\ShippingLineCollector::collectLogicFields()}.)
+     */
+    public const Collector_Logic = 'collector-logic';
     /** Indicates that the vat rate is 0 because a 0 vat amount was detected. */
     public const No_Vat_Detected = 'no-vat-detected';
     /** Indicates that the vat rate is to be calculated based on a range. @todo: correct? */
@@ -26,8 +32,6 @@ interface VatRateSource
     public const Parent = 'parent';
     /** Indicates that the vat rate is to be taken from the children. @todo: correct? */
     public const Child = 'child';
-    /** @todo: when used? */
-    public const Creator_Lookup = 'creator-lookup';
     /** @todo: when used? */
     public const Creator_Missing_Amount = 'creator-missing-amount';
     /** @todo: when used? */

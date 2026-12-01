@@ -200,7 +200,7 @@ class ShippingLineCollector extends LineCollector
 
                 if ($taxClass !== null) {
                     $shippingLine->vatRate = 100.0 * $vatRate;
-                    $shippingLine->metadataSet(Meta::VatRateSource, VatRateSource::Creator_Lookup);
+                    $shippingLine->metadataSet(Meta::VatRateSource, VatRateSource::Collector_Logic);
                     $shippingLine->metadataSet(Meta::VatClassName, $taxNameKey);
                     $shippingLine->metadataSet(Meta::VatRateLookup, 100.0 * $vatRate);
                 } else {

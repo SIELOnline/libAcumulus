@@ -7,8 +7,6 @@ namespace Siel\Acumulus\PrestaShop\Collectors;
 use Siel\Acumulus\Collectors\PropertySources;
 use Siel\Acumulus\Data\AcumulusObject;
 use Siel\Acumulus\Data\VatRateSource;
-use Siel\Acumulus\Fld;
-use Siel\Acumulus\Invoice\Totals;
 use Siel\Acumulus\Meta;
 
 /**

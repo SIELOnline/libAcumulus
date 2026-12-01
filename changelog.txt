@@ -3,15 +3,15 @@ Changelog Acumulus web shop extensions
 
 This file contains a historical overview of changes in our code.
 
-8.7.4 (2026-11-??) (MA|WC)
+8.7.4 (2026-12-01) (MA|WC)
 --------------------------
 Features:
 - WC: Use the version of our own plugin to add to JS and CSS file requests, to prevent
   cache issues.
 
 Bugs:
-- ALL: An invoice with variant/option lines could be sent as concept with the warning
-  message "801: Slechts 1 v/d 3 bedragen ...".
+- WC(|ALL?): An invoice with variant/option lines could be sent as concept with the
+  (non translated) warning "801: Slechts 1 v/d 3 bedragen ...".
 - MA: AcumulusEntryManager failed to recognise empty entries.
 - MA, minor: on credit memos the product name of the configurable products was mentioned,
   not the product name of the (single simple) variant.
@@ -21,6 +21,7 @@ Bugs:
   in .../ApiClient/ConnectionHandler.php on line 59.
 
 Refactorings:
+- Massive small changes made with the Rector tool.
 - MA: Converted LineCollector code to mappings where possible,
 - Allow child lines to be collected recursively like a main line is Colleted.
 - MA: Use new recursive child line collection.
@@ -28,7 +29,7 @@ Refactorings:
 - Number::castNumericValue(): changed again: do not cast numeric values with leading zeros
   (also not when starting with a '-') or starting with a '+'. Also do not cast degenerate
   numeric values like '3.' or '.3'.
-- Converted some legacy completor code to new collector-Completor architecture.
+- Converted some legacy completor code to new Collector-Completor architecture.
 - Corrected: line completors should be recursive if they are run before lines are flattened.
 
 

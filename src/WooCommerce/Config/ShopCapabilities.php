@@ -17,8 +17,6 @@ use Siel\Acumulus\Fld;
 use Siel\Acumulus\Meta;
 use Siel\Acumulus\Shop\ConfigFormTranslations;
 use WC_Tax;
-
-use function function_exists;
 use function strlen;
 
 /**

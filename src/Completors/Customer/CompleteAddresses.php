@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Completors\Customer;
 
-use Siel\Acumulus\Api;
 use Siel\Acumulus\Completors\BaseCompletorTask;
 use Siel\Acumulus\Data\AcumulusObject;
 use Siel\Acumulus\Data\AddressType;
 use Siel\Acumulus\Data\Customer;
-use Siel\Acumulus\Data\DataType;
 
 use function assert;
 

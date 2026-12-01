@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Helpers;
 
+use Stringable;
 use Throwable;
 
 use function assert;
@@ -28,7 +29,7 @@ use function sprintf;
  *
  * @noinspection PhpLackOfCohesionInspection
  */
-class Message
+class Message implements Stringable
 {
     // Formats in which to return messages.
     /** @var int Format as plain text */
@@ -297,7 +298,7 @@ class Message
      * @return string
      *   Returns a plain format string representation of this message.
      */
-    public function __toString()
+    public function __toString(): string
     {
         return $this->format(self::Format_Plain);
     }

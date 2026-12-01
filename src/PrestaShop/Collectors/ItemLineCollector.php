@@ -6,7 +6,6 @@ namespace Siel\Acumulus\PrestaShop\Collectors;
 
 use Siel\Acumulus\Collectors\PropertySources;
 use Siel\Acumulus\Data\AcumulusObject;
-use Siel\Acumulus\Data\AddressType;
 use Siel\Acumulus\Data\Line;
 use Siel\Acumulus\Helpers\Number;
 use Siel\Acumulus\Invoice\Source;

@@ -50,7 +50,7 @@ use function is_object;
  * Usages of this information (* = not (yet) implemented):
  * - Prevent that an invoice for a given order or credit note is sent twice.
  * - Show additional information on order or order list screens.
- * - Update payment status.
+ * - Update payment status (*).
  * - Show or send Acumulus invoice PDF.
  *
  * @todo: should we use unique lock id's where a request adds a unique suffix to the lock

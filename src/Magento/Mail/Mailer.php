@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Siel\Acumulus\Magento\Mail;
 
+use Laminas\Mime\Part;
+use Laminas\Mime\Mime;
+use Laminas\Mime\Message;
+use Laminas\Mail\Transport\Sendmail;
 use Exception;
 use Magento\Framework\App\ProductMetadataInterface;
 use Magento\Framework\Mail\MimeInterface;
@@ -136,17 +140,17 @@ class Mailer extends BaseMailer
         string $bodyHtml
     ): Throwable|bool {
         try {
-            $text = new \Laminas\Mime\Part($bodyText);
-            $text->type = \Laminas\Mime\Mime::TYPE_TEXT;
+            $text = new Part($bodyText);
+            $text->type = Mime::TYPE_TEXT;
             $text->charset = 'utf-8';
-            $text->encoding = \Laminas\Mime\Mime::ENCODING_QUOTEDPRINTABLE;
+            $text->encoding = Mime::ENCODING_QUOTEDPRINTABLE;
 
-            $html = new \Laminas\Mime\Part($bodyHtml);
-            $html->type = \Laminas\Mime\Mime::TYPE_HTML;
+            $html = new Part($bodyHtml);
+            $html->type = Mime::TYPE_HTML;
             $html->charset = 'utf-8';
-            $html->encoding = \Laminas\Mime\Mime::ENCODING_QUOTEDPRINTABLE;
+            $html->encoding = Mime::ENCODING_QUOTEDPRINTABLE;
 
-            $body = (new \Laminas\Mime\Message())->setParts([$text, $html]);
+            $body = (new Message())->setParts([$text, $html]);
 
             $mail = (new \Laminas\Mail\Message())
                 ->setEncoding('UTF-8')
@@ -155,7 +159,7 @@ class Mailer extends BaseMailer
                 ->setSubject($subject)
                 ->setBody($body);
 
-            (new \Laminas\Mail\Transport\Sendmail())->send($mail);
+            (new Sendmail())->send($mail);
             return true;
         } catch (Throwable $e) {
             return $e;

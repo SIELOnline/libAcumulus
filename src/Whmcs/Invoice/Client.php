@@ -8,7 +8,6 @@ use RuntimeException;
 use Siel\Acumulus\Invoice\Client as BaseClient;
 use Siel\Acumulus\Invoice\Source;
 use Siel\Acumulus\Whmcs\Helpers\LocalApiTrait;
-use WHMCS\User\Client as WhmcsClient;
 
 /**
  * Client implements the WHMCS specific parts of a {@see \Siel\Acumulus\Invoice\Client} of

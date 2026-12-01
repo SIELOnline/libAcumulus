@@ -10,7 +10,6 @@ use Siel\Acumulus\Data\AcumulusObject;
 use Siel\Acumulus\Data\AddressType;
 use Siel\Acumulus\Data\Line;
 use Siel\Acumulus\Data\VatRateSource;
-use Siel\Acumulus\Helpers\Number;
 use Siel\Acumulus\Meta;
 
 use function count;

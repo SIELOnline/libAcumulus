@@ -288,13 +288,12 @@ class Collector3rdPartyPluginSupport
         }
 
         foreach ($options as $option) {
+            /** @var Line $line */
+            $line = $this->getContainer()->createAcumulusObject(DataType::Line);
             // Get option name and choice.
             $label = $option['name'];
             $choice = $option['value'];
-
-            /** @var Line $line */
-            $line = $this->getContainer()->createAcumulusObject(DataType::Line);
-            $line->product = $label . ': ' . $choice;
+            $line->product = "$label: $choice";
             $result[] = $line;
         }
         return $result;

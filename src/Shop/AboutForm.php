@@ -24,7 +24,6 @@ use function sprintf;
  */
 class AboutForm
 {
-    protected Translator $translator;
     public function __construct(protected Acumulus $acumulusApiClient, protected ShopCapabilities $shopCapabilities, protected Config $acumulusConfig, protected Environment $environment, protected Util $util, protected Translator $translator)
     {
     }

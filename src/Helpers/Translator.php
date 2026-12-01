@@ -51,18 +51,14 @@ namespace Siel\Acumulus\Helpers;
  */
 class Translator
 {
-    protected Log $log;
-    protected string $language;
     protected array $translations;
 
     /**
      * @param string $language
      *   The 2-character language code.
      */
-    public function __construct(string $language, Log $log)
+    public function __construct(protected string $language, protected Log $log)
     {
-        $this->language = $language;
-        $this->log = $log;
         $this->translations = [];
     }
 

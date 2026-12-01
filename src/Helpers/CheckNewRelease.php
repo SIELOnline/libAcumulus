@@ -18,8 +18,8 @@ use function strlen;
 class CheckNewRelease
 {
     protected int $cachedTime;
-    protected ?object $cachedLatestReleaseInfo;
-    protected ?object $latestReleaseInfo;
+    protected ?object $cachedLatestReleaseInfo = null;
+    protected ?object $latestReleaseInfo = null;
 
     public function __construct(
         protected readonly GitHub $githubApiClient,
@@ -108,10 +108,8 @@ class CheckNewRelease
     {
         $this->cachedLatestReleaseInfo = $this->latestReleaseInfo;
         $this->latestReleaseInfo = $this->githubApiClient->getLatestRelease(...$this->shopCapabilities->getReleasesRepository());
-        if ($this->cachedLatestReleaseInfo === null) {
-            // First time ever: set cache to what we retrieved.
-            $this->cachedLatestReleaseInfo = $this->latestReleaseInfo;
-        }
+        // First time ever? populate cache with what we retrieved.
+        $this->cachedLatestReleaseInfo ??= $this->latestReleaseInfo;
         $this->cachedTime = time();
         $this->config->save(['cachedLatestReleaseInfo' => $this->latestReleaseInfo, 'cachedLatestReleaseInfoTimestamp' => $this->cachedTime]);
     }

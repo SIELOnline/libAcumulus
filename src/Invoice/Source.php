@@ -12,7 +12,6 @@ use Siel\Acumulus\Whmcs\Invoice\Client;
 use Stringable;
 
 use function count;
-use function get_class;
 
 /**
  * Source is an adapter (and wrapper) class around a web shop order or refund.
@@ -32,12 +31,10 @@ abstract class Source implements WrapperInterface, Stringable
     public const CreditNote = 'CreditNote';
     public const Invoice = 'Invoice';
     public const Other = 'Other';
-
-    protected string $type;
     protected Source $orderSource;
-    protected object|array|null $invoice;
-    protected ?array $items;
-    protected ?Client $client;
+    protected object|array|null $invoice = null;
+    protected ?array $items = null;
+    protected ?Client $client = null;
 
     /**
      * Constructor.
@@ -45,9 +42,8 @@ abstract class Source implements WrapperInterface, Stringable
      * @throws \RuntimeException
      *   If $idOrSource is empty or not a valid source.
      */
-    public function __construct(string $type, int|string|object|array|null $idOrObject, Container $container)
+    public function __construct(protected string $type, int|string|object|array|null $idOrObject, Container $container)
     {
-        $this->type = $type;
         $this->initializeWrapper($idOrObject, $container);
     }
 
@@ -152,7 +148,7 @@ abstract class Source implements WrapperInterface, Stringable
      */
     protected function getPaymentMethodOrder(): int|string|null
     {
-        throw new RuntimeException('Source::getPaymentMethodOrder() not implemented for ' . get_class($this));
+        throw new RuntimeException('Source::getPaymentMethodOrder() not implemented for ' . static::class);
     }
 
     /**
@@ -429,7 +425,7 @@ abstract class Source implements WrapperInterface, Stringable
      */
     protected function getShopOrderOrId(): object|array|int
     {
-        throw new RuntimeException('Source::getShopOrderOrId() not implemented for ' . get_class($this));
+        throw new RuntimeException('Source::getShopOrderOrId() not implemented for ' . static::class);
     }
 
     /**
@@ -503,9 +499,7 @@ abstract class Source implements WrapperInterface, Stringable
      */
     public function getItems(): array
     {
-        if (!isset($this->items)) {
-            $this->items = $this->createItems();
-        }
+        $this->items ??= $this->createItems();
         return $this->items;
     }
 
@@ -531,9 +525,7 @@ abstract class Source implements WrapperInterface, Stringable
      */
     public function getClient(): Client
     {
-        if (!isset($this->client)) {
-            $this->client = $this->createClient();
-        }
+        $this->client ??= $this->createClient();
         return $this->client;
     }
 
@@ -548,7 +540,7 @@ abstract class Source implements WrapperInterface, Stringable
      */
     protected function createClient(): ?Client
     {
-        throw new RuntimeException('Source::createClient() not implemented for ' . get_class($this));
+        throw new RuntimeException('Source::createClient() not implemented for ' . static::class);
     }
 
     /**

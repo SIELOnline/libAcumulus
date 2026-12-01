@@ -36,12 +36,6 @@ class Result extends MessageCollection
     public const Sent_New = 0xf0;
     public const Sent_Update = 0xe0;
     public const Sent_TestMode = 0xd0;
-
-    /**
-     * A string indicating the function that triggered the sending, e.g.
-     * {@see \Siel\Acumulus\Magento\Invoice\SourceInvoiceManager::sourceStatusChange()}.
-     */
-    private string $trigger;
     /**
      * A status indicating if and why an invoice was or was not sent. It will
      * contain 1 of the {@see InvoiceSendResult}::Send_... or
@@ -66,10 +60,9 @@ class Result extends MessageCollection
      *   A string indicating the method that triggered the sending, e.g.
      *   'InvoiceManager::sourceStatusChange()'.
      */
-    public function __construct($trigger, Translator $translator)
+    public function __construct(private string $trigger, Translator $translator)
     {
         parent::__construct($translator);
-        $this->trigger = $trigger;
         $this->sendStatus = self::SendStatus_Unknown;
         $this->sendStatusArguments = [];
     }

@@ -33,11 +33,8 @@ use function sprintf;
  */
 class ProductManager
 {
-    private Container $container;
-
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->container = $container;
     }
 
     /**

@@ -21,8 +21,6 @@ use Siel\Acumulus\Meta;
  */
 class CompletorStrategyLines
 {
-    protected Config $config;
-    protected Translator $translator;
     protected Invoice $invoice;
     protected Source $source;
     /**
@@ -35,10 +33,8 @@ class CompletorStrategyLines
     /** @var array[] */
     protected array $possibleVatRates;
 
-    public function __construct(Config $config, Translator $translator)
+    public function __construct(protected Config $config, protected Translator $translator)
     {
-        $this->config = $config;
-        $this->translator = $translator;
     }
 
     /**
@@ -135,7 +131,6 @@ class CompletorStrategyLines
         usort($result, static function ($class1, $class2) {
             return $class1::$tryOrder - $class2::$tryOrder;
         });
-
         return $result;
     }
 

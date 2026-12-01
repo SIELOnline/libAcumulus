@@ -71,10 +71,6 @@ class InvoiceStatusForm extends Form
     public const Status_Info = 2;
     public const Status_Warning = 3;
     public const Status_Error = 4;
-
-    protected Container $container;
-    protected InvoiceManager $invoiceManager;
-    protected AcumulusEntryManager $acumulusEntryManager;
     /**
      * The main Source for this form.
      *
@@ -100,9 +96,9 @@ class InvoiceStatusForm extends Form
     protected string $statusMessage;
 
     public function __construct(
-        InvoiceManager $invoiceManager,
-        AcumulusEntryManager $acumulusEntryManager,
-        Container $container,
+        protected InvoiceManager $invoiceManager,
+        protected AcumulusEntryManager $acumulusEntryManager,
+        protected Container $container,
         Acumulus $acumulusApiClient,
         FormHelper $formHelper,
         CheckAccount $checkAccount,
@@ -126,9 +122,6 @@ class InvoiceStatusForm extends Form
         $this->isFullPage = false;
         $this->translator->add(new InvoiceTranslations());
         $this->translator->add(new InvoiceStatusFormTranslations());
-        $this->container = $container;
-        $this->acumulusEntryManager = $acumulusEntryManager;
-        $this->invoiceManager = $invoiceManager;
         $this->resetStatus();
     }
 

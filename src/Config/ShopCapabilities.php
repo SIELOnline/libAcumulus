@@ -16,12 +16,10 @@ use function in_array;
  */
 abstract class ShopCapabilities
 {
-    protected Translator $translator;
     protected string $shopName;
 
-    public function __construct(string $shopNamespace, Translator $translator)
+    public function __construct(string $shopNamespace, protected Translator $translator)
     {
-        $this->translator = $translator;
         $pos = strrpos($shopNamespace, '\\');
         $this->shopName = $pos !== false ? substr($shopNamespace, $pos + 1) : $shopNamespace;
     }

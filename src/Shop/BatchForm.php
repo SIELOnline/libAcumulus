@@ -41,13 +41,12 @@ use function sprintf;
  */
 class BatchForm extends Form
 {
-    protected InvoiceManager $invoiceManager;
     /** @var string[] */
     protected array $screenLog;
 
     public function __construct(
         AboutForm $aboutForm,
-        InvoiceManager $invoiceManager,
+        protected InvoiceManager $invoiceManager,
         Acumulus $acumulusApiClient,
         FormHelper $formHelper,
         CheckAccount $checkAccount,
@@ -71,7 +70,6 @@ class BatchForm extends Form
         $this->translator->add(new InvoiceTranslations());
         $this->translator->add(new BatchFormTranslations());
         $this->screenLog = [];
-        $this->invoiceManager = $invoiceManager;
     }
 
     /**
@@ -100,9 +98,7 @@ class BatchForm extends Form
         $this->submittedValues['reference_to'] = trim($this->submittedValues['reference_to']);
         $this->submittedValues['date_from'] = trim($this->submittedValues['date_from']);
         $this->submittedValues['date_to'] = trim($this->submittedValues['date_to']);
-        if (!isset($this->submittedValues['order_statuses'])) {
-            $this->submittedValues['order_statuses'] = ['0'];
-        }
+        $this->submittedValues['order_statuses'] ??= ['0'];
     }
 
     /** @noinspection PhpMissingParentCallCommonInspection */

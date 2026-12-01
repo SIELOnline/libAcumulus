@@ -27,16 +27,10 @@ use function count;
  */
 abstract class Mailer
 {
-    protected Config $config;
-    protected Environment $environment;
-    protected Translator $translator;
     private array $mailsSent = [];
 
-    public function __construct(Config $config, Environment $environment, Translator $translator)
+    public function __construct(protected Config $config, protected Environment $environment, protected Translator $translator)
     {
-        $this->config = $config;
-        $this->environment = $environment;
-        $this->translator = $translator;
         $this->translator->add(new MailTranslations());
     }
 

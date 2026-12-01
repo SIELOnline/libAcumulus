@@ -27,7 +27,6 @@ namespace Siel\Acumulus\OpenCart\Helpers;
 abstract class Registry
 {
     protected static Registry $instance;
-    protected \Opencart\System\Engine\Registry|\Registry $registry;
     /**
      * @var \Opencart\Catalog\Model\Checkout\Order|\Opencart\Admin\Model\Sale\Order|\ModelCheckoutOrder|\ModelSaleOrder
      * @noinspection PhpMissingFieldTypeInspection Actually a Proxy is returned.
@@ -56,9 +55,8 @@ abstract class Registry
      * @param \Opencart\System\Engine\Registry|\Registry $registry
      *   The OpenCart Registry object.
      */
-    public function __construct(\Opencart\System\Engine\Registry|\Registry $registry)
+    public function __construct(protected \Opencart\System\Engine\Registry|\Registry $registry)
     {
-        $this->registry = $registry;
         static::setInstance($this);
     }
 

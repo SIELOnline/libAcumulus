@@ -177,9 +177,7 @@ class InvoiceCollector extends Collector
     ): void {
         /** @var Source $source */
         $source = $propertySources['source'];
-        if ($getInfosMethod === null) {
-            $getInfosMethod = "get{$lineType}Infos";
-        }
+        $getInfosMethod ??= "get{$lineType}Infos";
         // Retrieve info objects: we will create 1 line per object.
         $infos = $source->$getInfosMethod();
         if (count($infos) === 0) {

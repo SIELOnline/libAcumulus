@@ -23,15 +23,13 @@ use function in_array;
  */
 class MessageCollection
 {
-    protected Translator $translator;
     /**
      * @var Message[]
      */
     protected array $messages = [];
 
-    public function __construct(Translator $translator)
+    public function __construct(protected Translator $translator)
     {
-        $this->translator = $translator;
     }
 
     /**

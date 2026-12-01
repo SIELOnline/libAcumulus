@@ -37,7 +37,6 @@ use const Siel\Acumulus\Version;
  */
 abstract class OcHelper
 {
-    protected Container $acumulusContainer;
     public array $data;
     protected Registry $registry;
     protected string $languageSettingKey;
@@ -50,9 +49,8 @@ abstract class OcHelper
      *    OpenCart uses the {@see \Opencart\System\Engine\Proxy} class everywhere to
      *    replace objects, so, at runtime, the actual type of the object passed is Proxy.
      */
-    public function __construct($registry, Container $acumulusContainer)
+    public function __construct($registry, protected Container $acumulusContainer)
     {
-        $this->acumulusContainer = $acumulusContainer;
         /** @noinspection PhpFieldAssignmentTypeMismatchInspection */
         $this->registry = $this->acumulusContainer->getInstance('Registry', 'Helpers', [$registry]);
         $this->data = [];

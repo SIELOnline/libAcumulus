@@ -89,9 +89,7 @@ class SplitKnownDiscountLine extends CompletorStrategyBase
                     $this->knownDiscountVatAmount += $line->metadataGet(Meta::LineDiscountAmountInc)
                         / (100.0 + $line->vatRate) * $line->vatRate;
                     $vatRate = rtrim(rtrim(sprintf('%.3f', $line->vatRate), '0'), '.');
-                    if (!isset($this->discountsPerVatRate[$vatRate])) {
-                        $this->discountsPerVatRate[$vatRate] = 0.0;
-                    }
+                    $this->discountsPerVatRate[$vatRate] ??= 0.0;
                     $this->discountsPerVatRate[$vatRate] += $line->metadataGet(Meta::LineDiscountAmountInc);
                 }
             }

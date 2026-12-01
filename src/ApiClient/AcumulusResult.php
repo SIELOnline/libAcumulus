@@ -127,10 +127,7 @@ use function sprintf;
  */
 class AcumulusResult extends MessageCollection
 {
-    protected Util $util;
     protected Log $log;
-    protected AcumulusRequest $acumulusRequest;
-    protected HttpResponse $httpResponse;
     protected ?int $apiStatus = null;
 
     /**
@@ -178,15 +175,12 @@ class AcumulusResult extends MessageCollection
      * @throws AcumulusResponseException
      */
     public function __construct(
-        AcumulusRequest $acumulusRequest,
-        HttpResponse $httpResponse,
-        Util $util,
+        protected AcumulusRequest $acumulusRequest,
+        protected HttpResponse $httpResponse,
+        protected Util $util,
         Translator $translator
     ) {
         parent::__construct($translator);
-        $this->util = $util;
-        $this->acumulusRequest = $acumulusRequest;
-        $this->httpResponse = $httpResponse;
         $this->processHttpResponse();
     }
 

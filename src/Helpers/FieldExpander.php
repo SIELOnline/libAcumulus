@@ -199,8 +199,6 @@ class FieldExpander
         'null' => null,
     ];
 
-    protected Log $log;
-
     /**
      * @var array
      *   A keyed array of "objects". The key indicates the name of the "object", typically
@@ -214,9 +212,8 @@ class FieldExpander
      */
     protected array $objects = [];
 
-    public function __construct(Log $log)
+    public function __construct(protected Log $log)
     {
-        $this->log = $log;
     }
 
     /**
@@ -259,7 +256,7 @@ class FieldExpander
         $value = str_starts_with($fieldSpecification, '[')
         && strpos($fieldSpecification, ']') === strlen($fieldSpecification) - 1
             ? $this->expandSpecification(substr($fieldSpecification, 1, -1))
-            : preg_replace_callback('/\[([^]]+)]/', [$this, 'expansionSpecificationMatch'], $fieldSpecification);
+            : preg_replace_callback('/\[([^]]+)]/', $this->expansionSpecificationMatch(...), $fieldSpecification);
         $this->objects = $oldObjects;
         return $value;
     }

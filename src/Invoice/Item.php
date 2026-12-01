@@ -21,20 +21,13 @@ abstract class Item implements WrapperInterface
     use WrapperTrait;
 
     /**
-     * @var Source
-     *   The parent Source for this Item.
-     */
-    protected Source $source;
-
-    /**
      * @var \Siel\Acumulus\Product\Product|null
      *   The product ordered on this item line.
      */
-    protected ?Product $product;
+    protected ?Product $product = null;
 
-    public function __construct(int|string|object|array|null $itemOrId, Source $source, Container $container)
+    public function __construct(int|string|object|array|null $itemOrId, protected Source $source, Container $container)
     {
-        $this->source = $source;
         $this->initializeWrapper($itemOrId, $container);
     }
 
@@ -45,9 +38,7 @@ abstract class Item implements WrapperInterface
 
     public function getProduct(): ?Product
     {
-        if (!isset($this->product)) {
-            $this->product = $this->createProduct();
-        }
+        $this->product ??= $this->createProduct();
         return $this->product;
     }
 

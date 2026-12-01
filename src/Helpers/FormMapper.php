@@ -31,11 +31,8 @@ namespace Siel\Acumulus\Helpers;
  */
 abstract class FormMapper
 {
-    protected Log $log;
-
-    public function __construct(Log $log)
+    public function __construct(protected Log $log)
     {
-        $this->log = $log;
     }
 
     /**

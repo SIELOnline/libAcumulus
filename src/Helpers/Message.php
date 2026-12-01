@@ -83,13 +83,6 @@ class Message implements Stringable
     }
 
     protected ?Translator $translator = null;
-    protected string $text;
-    protected int $severity;
-    protected int|string $code;
-    protected string $codeTag;
-    protected string $field;
-    /** @var \Throwable|null */
-    protected ?Throwable $exception;
 
     /**
      * Message constructor.
@@ -98,19 +91,13 @@ class Message implements Stringable
      * specific type of message (exception, api, form, simple text message).
      */
     protected function __construct(
-        string $text,
-        int $severity,
-        int|string $code = 0,
-        string $codeTag = '',
-        string $field = '',
-        ?Throwable $exception = null
+        protected string $text,
+        protected int $severity,
+        protected int|string $code = 0,
+        protected string $codeTag = '',
+        protected string $field = '',
+        protected ?Throwable $exception = null
     ) {
-        $this->text = $text;
-        $this->severity = $severity;
-        $this->code = $code;
-        $this->codeTag = $codeTag;
-        $this->field = $field;
-        $this->exception = $exception;
     }
 
     /**
@@ -279,7 +266,7 @@ class Message implements Stringable
         // Text.
         $messageText = $this->getText();
         if ($isHtml) {
-            $messageText = '<span>' .  htmlspecialchars($messageText, ENT_NOQUOTES) . '</span>';
+            $messageText = '<span>' . htmlspecialchars($messageText, ENT_NOQUOTES) . '</span>';
             // @nth: replace spaces with &nbsp; to retain indentation (i.e. all spaces
             //   after a <br> (if we do this after the nl2br) or after a /n.
             $messageText = nl2br($messageText, false);

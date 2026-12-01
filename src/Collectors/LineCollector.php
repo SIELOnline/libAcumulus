@@ -85,7 +85,9 @@ use Siel\Acumulus\Meta;
 class LineCollector extends SubTypedCollector
 {
     private PropertySources $propertySources;
-    private ?ArrayObject $fieldSpecifications;
+    // We need to store a reference to the field specifications, so we can pass them to
+    // child line collection.
+    private ArrayObject $fieldSpecifications;
 
     /**
      * This override changes the {@see \Siel\Acumulus\Data\AcumulusObject} type as

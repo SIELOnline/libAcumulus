@@ -33,22 +33,11 @@ abstract class Mail
     public const Translate_Label = 1;
     public const Translate_Value = 2;
     public const Translate_Both = Mail::Translate_Label | Mail::Translate_Value;
-
-    private Mailer $mailer;
-    private Config $config;
-    private Environment $environment;
-    protected Translator $translator;
-    private Log $log;
     protected array $translatedPlaceholders;
     protected array $args;
 
-    public function __construct(Mailer $mailer, Config $config, Environment $environment, Translator $translator, Log $log)
+    public function __construct(private readonly Mailer $mailer, private readonly Config $config, private readonly Environment $environment, protected Translator $translator, private readonly Log $log)
     {
-        $this->mailer = $mailer;
-        $this->config = $config;
-        $this->environment = $environment;
-        $this->log = $log;
-        $this->translator = $translator;
         $this->translator->add(new MailTranslations());
     }
 
@@ -482,9 +471,7 @@ abstract class Mail
 
     protected function translatePhrases(array $phrases): array
     {
-        return array_map(function (string $phrase) {
-            return $this->t($phrase);
-        }, $phrases);
+        return array_map($this->t(...), $phrases);
     }
 
     protected function replacePlaceholders(array $phrases): array

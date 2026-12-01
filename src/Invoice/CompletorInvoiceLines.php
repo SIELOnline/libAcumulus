@@ -60,14 +60,10 @@ class CompletorInvoiceLines
      *   applicable.
      */
     protected array $possibleVatRates;
-    protected Config $config;
     protected Completor $completor;
-    protected FlattenerInvoiceLines $invoiceLineFlattener;
 
-    public function __construct(FlattenerInvoiceLines $invoiceLinesFlattener, Config $config)
+    public function __construct(protected FlattenerInvoiceLines $invoiceLineFlattener, protected Config $config)
     {
-        $this->invoiceLineFlattener = $invoiceLinesFlattener;
-        $this->config = $config;
     }
 
     /**
@@ -596,9 +592,7 @@ class CompletorInvoiceLines
      */
     protected function filterVatRateInfosByRange(float $min, float $max, ?array $vatRateInfos = null): array
     {
-        if ($vatRateInfos === null) {
-            $vatRateInfos = $this->possibleVatRates;
-        }
+        $vatRateInfos ??= $this->possibleVatRates;
 
         $result = [];
         foreach ($vatRateInfos as $vatRateInfo) {
@@ -633,9 +627,7 @@ class CompletorInvoiceLines
     protected function filterVatRateInfosByVatRates(float|array $vatRates, ?array $vatRateInfos = null): array
     {
         $vatRates = (array) $vatRates;
-        if ($vatRateInfos === null) {
-            $vatRateInfos = $this->possibleVatRates;
-        }
+        $vatRateInfos ??= $this->possibleVatRates;
 
         $result = [];
         foreach ($vatRateInfos as $vatRateInfo) {

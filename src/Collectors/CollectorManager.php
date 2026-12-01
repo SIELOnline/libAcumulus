@@ -42,16 +42,10 @@ use Siel\Acumulus\Product\StockTransactionResult;
  */
 class CollectorManager
 {
-    protected FieldExpander $fieldExpander;
-    private Container $container;
-    private Log $log;
     private PropertySources $propertySources;
 
-    public function __construct(FieldExpander $fieldExpander, Container $container, Log $log)
+    public function __construct(protected FieldExpander $fieldExpander, private readonly Container $container, private readonly Log $log)
     {
-        $this->fieldExpander = $fieldExpander;
-        $this->container = $container;
-        $this->log = $log;
     }
 
     protected function getContainer(): Container

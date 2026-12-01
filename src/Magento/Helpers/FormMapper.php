@@ -51,12 +51,8 @@ class FormMapper extends BaseFormMapper
     public function fields(AbstractForm $parent, array $fields): void
     {
         foreach ($fields as $id => $field) {
-            if (!isset($field['id'])) {
-                $field['id'] = $id;
-            }
-            if (!isset($field['name'])) {
-                $field['name'] = $id;
-            }
+            $field['id'] ??= $id;
+            $field['name'] ??= $id;
             $this->field($parent, $field);
         }
     }
@@ -66,9 +62,7 @@ class FormMapper extends BaseFormMapper
      */
     public function field(AbstractForm $parent, array $field): void
     {
-        if (!isset($field['attributes'])) {
-            $field['attributes'] = [];
-        }
+        $field['attributes'] ??= [];
         $magentoType = $this->getMagentoType($field);
         $magentoElementSettings = $this->getMagentoElementSettings($field);
         // Constructor of multiselect (and perhaps others as well) overwrites
@@ -275,9 +269,7 @@ class FormMapper extends BaseFormMapper
                             break;
                         default:
                             // Do not overwrite settings that are already set.
-                            if (!isset($config[$attributeName])) {
-                                $config[$attributeName] = $attributeValue;
-                            }
+                            $config[$attributeName] ??= $attributeValue;
                             break;
                     }
                 }

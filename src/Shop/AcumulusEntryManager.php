@@ -22,13 +22,8 @@ use Siel\Acumulus\Invoice\Source;
  */
 abstract class AcumulusEntryManager
 {
-    protected Log $log;
-    protected Container $container;
-
-    public function __construct(Container $container, Log $log)
+    public function __construct(protected Container $container, protected Log $log)
     {
-        $this->container = $container;
-        $this->log = $log;
     }
 
     /**

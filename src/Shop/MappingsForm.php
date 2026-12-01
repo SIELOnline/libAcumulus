@@ -44,12 +44,9 @@ class MappingsForm extends Form
     protected const Size = 70;
     protected const SizeLong = 150;
 
-    protected Mappings $mappings;
-    protected FieldExpanderHelp $fieldExpanderHelp;
-
     public function __construct(
-        Mappings $mappings,
-        FieldExpanderHelp $fieldExpanderHelp,
+        protected Mappings $mappings,
+        protected FieldExpanderHelp $fieldExpanderHelp,
         AboutForm $aboutForm,
         Acumulus $acumulusApiClient,
         FormHelper $formHelper,
@@ -61,8 +58,6 @@ class MappingsForm extends Form
         Log $log
     ) {
         parent::__construct($acumulusApiClient, $formHelper, $checkAccount, $shopCapabilities, $config, $environment, $translator, $log);
-        $this->mappings = $mappings;
-        $this->fieldExpanderHelp = $fieldExpanderHelp;
         $this->aboutForm = $aboutForm;
         $this->translator->add(new ConfigFormTranslations());
     }

@@ -15,15 +15,11 @@ use Siel\Acumulus\Fld;
  */
 class CheckAccount extends MessageCollection
 {
-    protected Acumulus $acumulusApiClient;
-    protected Config $acumulusConfig;
     protected ?string $message;
 
-    public function __construct(Acumulus $acumulusApiClient, Config $config, Translator $translator)
+    public function __construct(protected Acumulus $acumulusApiClient, protected Config $acumulusConfig, Translator $translator)
     {
         parent::__construct($translator);
-        $this->acumulusApiClient = $acumulusApiClient;
-        $this->acumulusConfig = $config;
         $this->message = null;
     }
 

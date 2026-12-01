@@ -46,9 +46,6 @@ class Mappings
         DataType::Connector,
     ];
 
-    private Config $config;
-    private ShopCapabilities $shopCapabilities;
-
     /**
      * @var string[][][]
      *   See {@see getAll()}
@@ -56,10 +53,8 @@ class Mappings
     private array $allMappings;
     private array $defaultMappings;
 
-    public function __construct(Config $config, ShopCapabilities $shopCapabilities)
+    public function __construct(private readonly Config $config, private readonly ShopCapabilities $shopCapabilities)
     {
-        $this->config = $config;
-        $this->shopCapabilities = $shopCapabilities;
     }
 
     protected function getConfig(): Config

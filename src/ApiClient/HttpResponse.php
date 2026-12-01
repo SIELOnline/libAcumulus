@@ -18,23 +18,16 @@ use function count;
  */
 class HttpResponse
 {
-    protected string $headers;
     protected array $parsedHeaders = [];
-    protected string $body;
-    protected array $info;
-    protected HttpRequest $request;
 
     public function __construct(
-        string $headers,
-        string $body,
+        protected string $headers,
+        protected string $body,
         #[SensitiveParameter]
-        array $info,
-        HttpRequest $request
-    ) {
-        $this->headers = $headers;
-        $this->body = $body;
-        $this->info = $info;
-        $this->request = $request;
+        protected array $info,
+        protected HttpRequest $request
+    )
+    {
     }
 
     /**

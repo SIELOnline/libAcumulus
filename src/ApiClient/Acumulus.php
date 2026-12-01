@@ -42,15 +42,8 @@ use function count;
  */
 class Acumulus
 {
-    protected Environment $environment;
-    protected Log $log;
-    protected Container $container;
-
-    public function __construct(Container $container, Environment $environment, Log $log)
+    public function __construct(protected Container $container, protected Environment $environment, protected Log $log)
     {
-        $this->environment = $environment;
-        $this->container = $container;
-        $this->log = $log;
     }
 
     /**

@@ -30,19 +30,8 @@ use function strlen;
  */
 class CrashReporter
 {
-    private Translator $translator;
-    protected Util $util;
-    protected Log $log;
-    protected Environment $environment;
-    private CrashMail $mail;
-
-    public function __construct(CrashMail $mail, Environment $environment, Util $util, Translator $translator, Log $log)
+    public function __construct(private readonly CrashMail $mail, protected Environment $environment, protected Util $util, private readonly Translator $translator, protected Log $log)
     {
-        $this->translator = $translator;
-        $this->util = $util;
-        $this->log = $log;
-        $this->environment = $environment;
-        $this->mail = $mail;
     }
 
     /**

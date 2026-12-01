@@ -19,23 +19,20 @@ use Siel\Acumulus\Meta;
  */
 abstract class SubTypedCollector extends Collector
 {
-    /**
-     * @var string
-     *   The subtype of the data object to collect, one of the constants from
-     *   {@see \Siel\Acumulus\Data\LineType}, {@see \Siel\Acumulus\Data\AddressType}, or
-     *   {@see \Siel\Acumulus\Data\EmailAsPdfType}.
-     */
-    protected string $subType;
-
     public function __construct(
-        string $subType,
+        /**
+         * @var string
+         *   The subtype of the data object to collect, one of the constants from
+         *   {@see \Siel\Acumulus\Data\LineType}, {@see \Siel\Acumulus\Data\AddressType}, or
+         *   {@see \Siel\Acumulus\Data\EmailAsPdfType}.
+         */
+        protected string $subType,
         Mappings $mappings,
         FieldExpander $fieldExpander,
         Container $container,
         Translator $translator,
         Log $log
     ) {
-        $this->subType = $subType;
         parent::__construct($mappings, $fieldExpander, $container, $translator, $log);
     }
 

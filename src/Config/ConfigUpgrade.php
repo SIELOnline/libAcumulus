@@ -30,17 +30,8 @@ use const Siel\Acumulus\Version;
  */
 class ConfigUpgrade
 {
-    protected Config $config;
-    protected ConfigStore $configStore;
-    protected Requirements $requirements;
-    protected Log $log;
-
-    public function __construct(Config $config, ConfigStore $configStore, Requirements $requirements, Log $log)
+    public function __construct(protected Config $config, protected ConfigStore $configStore, protected Requirements $requirements, protected Log $log)
     {
-        $this->config = $config;
-        $this->configStore = $configStore;
-        $this->requirements = $requirements;
-        $this->log = $log;
     }
 
     public function getConfig(): Config
@@ -291,7 +282,7 @@ class ConfigUpgrade
                 // Chances are it won't work anymore, as you now probably have to start
                 // with 'Source::getShopObject()::{method on shop Order}'. So we should issue
                 // a warning.
-                $mappings[$group] = $mappings[$group] ?? [];
+                $mappings[$group] ??= [];
                 $mappings[$group][$property] = $values[$key];
             }
         }

@@ -262,7 +262,7 @@ class Source extends BaseSource
 
     public function getDiscountLineInfos(): array
     {
-        $result = array_filter($this->getShopObject()['calc_rules'], [$this, 'isDiscountCalcRule']);
+        $result = array_filter($this->getShopObject()['calc_rules'], $this->isDiscountCalcRule(...));
         if (!Number::isZero($this->getShopObject()['details']['BT']->coupon_discount)) {
             $result[] = $this;
         }

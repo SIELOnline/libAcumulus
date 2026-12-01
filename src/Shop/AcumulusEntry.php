@@ -93,11 +93,6 @@ class AcumulusEntry
      * invoices twice.
      */
     protected static int $maxLockTimeS = 40;
-    /**
-     * @var array|object
-     *   The web shop specific data holder for the Acumulus entry.
-     */
-    protected object|array $record;
 
     /**
      * Constructor.
@@ -106,9 +101,8 @@ class AcumulusEntry
      *   A webshop-specific record object or array that holds an Acumulus entry
      *   record.
      */
-    public function __construct(object|array $record)
+    public function __construct(protected object|array $record)
     {
-        $this->record = $record;
     }
 
     /**

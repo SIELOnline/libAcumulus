@@ -226,7 +226,7 @@ class Util
             $body = $doc->textContent;
         }
         $lines = preg_split('/[\r\n]/', $body, -1, PREG_SPLIT_NO_EMPTY);
-        return implode("\n", array_filter(array_map('trim', $lines)));
+        return implode("\n", array_filter(array_map(trim(...), $lines)));
     }
 
     /**

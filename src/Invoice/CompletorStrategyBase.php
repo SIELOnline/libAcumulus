@@ -36,17 +36,10 @@ use function sprintf;
  */
 abstract class CompletorStrategyBase
 {
-    protected Config $config;
-    protected Translator $translator;
     /**
      * Indication of the order of execution of the strategy.
      */
     public static int $tryOrder;
-    protected Invoice $invoice;
-    /** @var array[] */
-    protected array $possibleVatTypes;
-    /** @var array[] */
-    protected array $possibleVatRates;
     /**
      * @var Line[]
      *   The lines that are to be completed by the strategy.
@@ -77,22 +70,17 @@ abstract class CompletorStrategyBase
      *   - 'count' => number of lines having this vat rate.
      */
     private array $vatBreakdown;
-    protected Source $source;
 
     public function __construct(
-        Config $config,
-        Translator $translator,
-        Invoice $invoice,
-        array $possibleVatTypes,
-        array $possibleVatRates,
-        Source $source
+        protected Config $config,
+        protected Translator $translator,
+        protected Invoice $invoice,
+        /** @var array[] */
+        protected array $possibleVatTypes,
+        /** @var array[] */
+        protected array $possibleVatRates,
+        protected Source $source
     ) {
-        $this->config = $config;
-        $this->translator = $translator;
-        $this->invoice = $invoice;
-        $this->possibleVatTypes = $possibleVatTypes;
-        $this->possibleVatRates = $possibleVatRates;
-        $this->source = $source;
         $this->initAmounts();
         $this->initLines2Complete();
         $this->initVatBreakdown();
@@ -118,7 +106,7 @@ abstract class CompletorStrategyBase
      */
     public function getName(): string
     {
-        $nsClass = get_class($this);
+        $nsClass = $this::class;
         return substr($nsClass, strrpos($nsClass, '\\') + 1);
     }
 
@@ -167,9 +155,7 @@ abstract class CompletorStrategyBase
 
     protected function addReplacingLine(int $indexToReplace, Line $line): void
     {
-        if (!isset($this->replacingLines[$indexToReplace])) {
-            $this->replacingLines[$indexToReplace] = [];
-        }
+        $this->replacingLines[$indexToReplace] ??= [];
         $this->replacingLines[$indexToReplace][] = $line;
     }
 
@@ -228,14 +214,12 @@ abstract class CompletorStrategyBase
         // Initialise by adding all possible vat rates.
         foreach ($this->possibleVatRates as $possibleVatRate) {
             $vatRate = sprintf('%.3f', $possibleVatRate[Fld::VatRate]);
-            if (!isset($this->vatBreakdown[$vatRate])) {
-                $this->vatBreakdown[$vatRate] = [
-                    Fld::VatRate => (float) $vatRate,
-                    Meta::VatAmount => 0.0,
-                    'amount' => 0.0,
-                    'count' => 0,
-                ];
-            }
+            $this->vatBreakdown[$vatRate] ??= [
+                Fld::VatRate => (float) $vatRate,
+                Meta::VatAmount => 0.0,
+                'amount' => 0.0,
+                'count' => 0,
+            ];
         }
 
         // Add amounts and count for appearing vat rates.
@@ -390,9 +374,7 @@ abstract class CompletorStrategyBase
      */
     protected function completeLine(int $index, Line $line2Complete, float $vatRate): float
     {
-        if (!isset($line2Complete->quantity)) {
-            $line2Complete->quantity = 1;
-        }
+        $line2Complete->quantity ??= 1;
         $line2Complete->vatRate = $vatRate;
         if (isset($line2Complete->unitPrice)) {
             $line2Complete->metadataSet(

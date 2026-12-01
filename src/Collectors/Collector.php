@@ -13,8 +13,6 @@ use Siel\Acumulus\Helpers\FieldExpander;
 use Siel\Acumulus\Helpers\Log;
 use Siel\Acumulus\Helpers\Translator;
 use Siel\Acumulus\Meta;
-
-use function get_class;
 use function in_array;
 use function is_string;
 use function strlen;
@@ -36,23 +34,18 @@ use function strlen;
  */
 abstract class Collector implements CollectorInterface
 {
-    /**
-     * @var \Siel\Acumulus\Config\Mappings
-     *   Description.
-     */
-    private Mappings $mappings;
-    private FieldExpander $fieldExpander;
-    private Container $container;
-    private Translator $translator;
-    private Log $log;
-
-    public function __construct(Mappings $mappings, FieldExpander $fieldExpander, Container $container, Translator $translator, Log $log)
+    public function __construct(
+        /**
+         * @var \Siel\Acumulus\Config\Mappings
+         *   Description.
+         */
+        private readonly Mappings $mappings,
+        private readonly FieldExpander $fieldExpander,
+        private readonly Container $container,
+        private readonly Translator $translator,
+        private readonly Log $log
+    )
     {
-        $this->mappings = $mappings;
-        $this->fieldExpander = $fieldExpander;
-        $this->container = $container;
-        $this->translator = $translator;
-        $this->log = $log;
     }
 
     /**
@@ -278,7 +271,7 @@ abstract class Collector implements CollectorInterface
             $this->getLog()->notice(
                 '%s: %s does not have a property %s, nor is it considered metadata',
                 __METHOD__,
-                get_class($acumulusObject),
+                $acumulusObject::class,
                 $field
             );
             $result = false;

@@ -20,11 +20,8 @@ use Siel\Acumulus\Invoice\Source;
  */
 class InvoiceCreate
 {
-    private Container $container;
-
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->container = $container;
     }
 
     protected function getContainer(): Container

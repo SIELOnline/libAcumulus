@@ -24,15 +24,8 @@ use Siel\Acumulus\Helpers\Translator;
  */
 abstract class BaseCompletor
 {
-    private Container $container;
-    private Config $config;
-    private Translator $translator;
-
-    public function __construct(Container $container, Config $config, Translator $translator)
+    public function __construct(private readonly Container $container, private readonly Config $config, private readonly Translator $translator)
     {
-        $this->container = $container;
-        $this->config = $config;
-        $this->translator = $translator;
     }
 
     /**

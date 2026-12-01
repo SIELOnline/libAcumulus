@@ -25,12 +25,10 @@ use function sprintf;
  */
 class InvoiceSend
 {
-    private Container $container;
     private bool $dryRun;
 
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->container = $container;
     }
 
     protected function isDryRun(): bool

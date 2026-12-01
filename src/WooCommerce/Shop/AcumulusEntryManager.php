@@ -12,8 +12,6 @@ use WC_Abstract_Order;
 use WC_Order;
 use WC_Order_Refund;
 
-use function get_class;
-
 /**
  * Implements the WooCommerce/WordPress specific acumulus entry model class.
  *
@@ -56,7 +54,7 @@ class AcumulusEntryManager extends BaseAcumulusEntryManager
         } else {
             $this->log->error(
                 'InvoiceManager::shopOrderToSourceType(%s): unknown order class and type: %s',
-                get_class($shopObject),
+                $shopObject::class,
                 $shopObject->get_type()
             );
             return Source::Other;

@@ -33,7 +33,6 @@ class HttpRequest
 {
     protected ?string $method = null;
     protected ?string $uri = null;
-    protected array $options = [];
     protected string|array|null $body = null;
     protected ?HttpResponse $httpResponse = null;
 
@@ -43,9 +42,8 @@ class HttpRequest
      * @param array $options
      *   An optional set of Curl option-value pairs.
      */
-    public function __construct(array $options = [])
+    public function __construct(protected array $options = [])
     {
-        $this->options = $options;
     }
 
     /**

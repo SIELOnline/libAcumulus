@@ -577,12 +577,8 @@ class Container
             if (!empty($subType)) {
                 $result = $this->getInstance("{$subType}Completor", 'Completors', $constructorArgsClosure);
             }
-            if ($result === null) {
-                $result = $this->getInstance("{$dataType}Completor", 'Completors', $constructorArgsClosure);
-            }
-            if ($result === null) {
-                $result = $this->getInstance('NoopCompletor', 'Completors', $constructorArgsClosure);
-            }
+            $result ??= $this->getInstance("{$dataType}Completor", 'Completors', $constructorArgsClosure);
+            $result ??= $this->getInstance('NoopCompletor', 'Completors', $constructorArgsClosure);
         }
         return $result;
     }
@@ -650,13 +646,11 @@ class Container
             // collector, so no need to create multiple instances.
             $result = $this->getInstance("{$subType}Collector", 'Collectors', $args);
         }
-        if ($result === null) {
-            // We need separate instances if $subType is part of the constructor arguments
-            // but not of the class name. (We would need only 1 instance per subtype, but
-            // for now the caching keys cannot take this into account, so we create a new
-            // instance with every call.)
-            $result = $this->getInstance("{$type}Collector", 'Collectors', $args, $subType !== null);
-        }
+        // $newInstance argument: we need separate instances if $subType is part of the
+        // constructor arguments but not of the class name. (We would need only 1 instance
+        // per subtype, but for now the caching keys cannot take this into account, so we
+        // create a new instance with every call.)
+        $result ??= $this->getInstance("{$type}Collector", 'Collectors', $args, $subType !== null);
         return $result;
     }
 
@@ -702,7 +696,7 @@ class Container
         return $this->getInstance('Config', 'Config', fn() => [
             $this->getConfigStore(),
             $this->getShopCapabilities(),
-            [$this, 'getConfigUpgrade'],
+            $this->getConfigUpgrade(...),
             $this->getEnvironment(),
             $this->getLog(),
         ]);

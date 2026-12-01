@@ -51,12 +51,10 @@ use function strlen;
  */
 class FlattenerInvoiceLines
 {
-    protected Config $config;
     protected int $parentIndex = 1;
 
-    public function __construct(Config $config)
+    public function __construct(protected Config $config)
     {
-        $this->config = $config;
     }
 
     /**
@@ -546,9 +544,7 @@ class FlattenerInvoiceLines
         foreach ($lines as $line) {
             if (isset($line->vatRate)) {
                 $vatRate = sprintf('%.1f', $line->vatRate);
-                if (!isset($vatRates[$vatRate])) {
-                    $vatRates[$vatRate] = 0;
-                }
+                $vatRates[$vatRate] ??= 0;
                 $vatRates[$vatRate]++;
             }
         }

@@ -25,26 +25,8 @@ use function sprintf;
 class AboutForm
 {
     protected Translator $translator;
-    protected Util $util;
-    protected ShopCapabilities $shopCapabilities;
-    protected Config $acumulusConfig;
-    protected Environment $environment;
-    protected Acumulus $acumulusApiClient;
-
-    public function __construct(
-        Acumulus $acumulusApiClient,
-        ShopCapabilities $shopCapabilities,
-        Config $acumulusConfig,
-        Environment $environment,
-        Util $util,
-        Translator $translator
-    ) {
-        $this->acumulusApiClient = $acumulusApiClient;
-        $this->shopCapabilities = $shopCapabilities;
-        $this->acumulusConfig = $acumulusConfig;
-        $this->environment = $environment;
-        $this->util = $util;
-        $this->translator = $translator;
+    public function __construct(protected Acumulus $acumulusApiClient, protected ShopCapabilities $shopCapabilities, protected Config $acumulusConfig, protected Environment $environment, protected Util $util, protected Translator $translator)
+    {
     }
 
     /**

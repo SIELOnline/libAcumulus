@@ -17,7 +17,6 @@ use Siel\Acumulus\Invoice\WrapperTrait;
 
 use Siel\Acumulus\Meta;
 
-use function get_class;
 use function sprintf;
 
 /**
@@ -36,16 +35,16 @@ abstract class Product implements WrapperInterface
         getReference as private getReferenceTrait;
     }
 
-    /**
-     * @var Item|null
-     *   The {@see \Siel\Acumulus\Invoice\Item ittem line} on which the product appears or
-     *   null if we are not in the context of an order.
-     */
-    protected ?Item $item;
-
-    public function __construct(int|string|object|array|null $productOrId, ?Item $item, Container $container)
-    {
-        $this->item = $item;
+    public function __construct(
+        int|string|object|array|null $productOrId,
+        /**
+         * @var Item|null
+         *   The {@see \Siel\Acumulus\Invoice\Item ittem line} on which the product
+         *   appears, or null if we are not in the context of an order.
+         */
+        protected ?Item $item,
+        Container $container
+    ) {
         $this->initializeWrapper($productOrId, $container);
     }
 
@@ -83,7 +82,7 @@ abstract class Product implements WrapperInterface
      */
     public function setAcumulusId(?int $acumulusId): void
     {
-        throw new RuntimeException(sprintf('%s::%s(): Not implemented', get_class($this), __FUNCTION__));
+        throw new RuntimeException(sprintf('%s::%s(): Not implemented', static::class, __FUNCTION__));
     }
 
     /**

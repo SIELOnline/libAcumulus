@@ -13,16 +13,16 @@ abstract class Client
 {
     use WrapperTrait;
 
-    /**
-     * @var ?Source
-     *   A Source for this Client, may be left empty if we need a Client object outside a
-     *   Source context.
-     */
-    protected ?Source $source;
-
-    public function __construct(int|string|object|array|null $clientOrId, ?Source $source, Container $container)
-    {
-        $this->source = $source;
+    public function __construct(
+        int|string|object|array|null $clientOrId,
+        /**
+         * @var ?Source
+         *   A Source for this Client, may be left empty if we need a Client object outside a
+         *   Source context.
+         */
+        protected ?Source $source,
+        Container $container
+    ) {
         $this->initializeWrapper($clientOrId, $container);
     }
 

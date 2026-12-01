@@ -40,12 +40,8 @@ class FormMapper extends BaseFormMapper
     {
         $result = [];
         foreach ($fields as $id => $field) {
-            if (!isset($field['id'])) {
-                $field['id'] = $id;
-            }
-            if (!isset($field['name'])) {
-                $field['name'] = $id;
-            }
+            $field['id'] ??= $id;
+            $field['name'] ??= $id;
             $result[$id] = $this->field($field);
         }
         return $result;

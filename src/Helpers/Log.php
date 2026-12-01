@@ -8,7 +8,6 @@ use Siel\Acumulus\Meta;
 use Throwable;
 
 use function count;
-use function get_class;
 use function sprintf;
 
 /**
@@ -30,7 +29,6 @@ class Log
     public const JsonFlags = Meta::JsonFlags | JSON_PRETTY_PRINT;
 
     private int $logLevel;
-    private string $libraryVersion;
     /**
      * @var array[]
      */
@@ -43,9 +41,8 @@ class Log
      *   The version of the library. It will be logged with each log message,
      *   allowing better interpreting old log messages when giving support.
      */
-    public function __construct(string $libraryVersion)
+    public function __construct(private readonly string $libraryVersion)
     {
-        $this->libraryVersion = $libraryVersion;
     }
 
     /**
@@ -259,7 +256,7 @@ class Log
     {
         $callingFunction = $e->getTrace()[0]['function'];
         $callingLine = $e->getLine();
-        $class = get_class($e);
+        $class = $e::class;
         $pos = strrpos($class, '\\');
         if ($pos !== false) {
             $class = substr($class, $pos + 1);

@@ -27,13 +27,9 @@ abstract class Environment
      *   Description.
      */
     protected array $data = [];
-    protected string $shopNamespace;
-    protected string $language;
 
-    public function __construct(string $shopNamespace, string $language)
+    public function __construct(protected string $shopNamespace, protected string $language)
     {
-        $this->shopNamespace = $shopNamespace;
-        $this->language = $language;
     }
 
     /**

@@ -14,7 +14,6 @@ use Siel\Acumulus\Shop\AboutForm;
 
 use function array_key_exists;
 use function count;
-use function get_class;
 use function in_array;
 use function is_array;
 use function is_string;
@@ -85,14 +84,7 @@ abstract class Form extends MessageCollection
      *   'invoice', 'message', 'rate'.
      */
     protected string $type;
-    protected Log $log;
     protected ?AboutForm $aboutForm = null;
-    protected FormHelper $formHelper;
-    protected CheckAccount $checkAccount;
-    protected ShopCapabilities $shopCapabilities;
-    protected Config $acumulusConfig;
-    protected Environment $environment;
-    protected Acumulus $acumulusApiClient;
     /** @var array[] The form field definitions */
     protected array $fields;
     protected bool $formValuesSet;
@@ -139,29 +131,21 @@ abstract class Form extends MessageCollection
     protected bool $addSeverityClassToFields = true;
 
     public function __construct(
-        Acumulus $acumulusApiClient,
-        FormHelper $formHelper,
-        CheckAccount $checkAccount,
-        ShopCapabilities $shopCapabilities,
-        Config $config,
-        Environment $environment,
+        protected Acumulus $acumulusApiClient,
+        protected FormHelper $formHelper,
+        protected CheckAccount $checkAccount,
+        protected ShopCapabilities $shopCapabilities,
+        protected Config $acumulusConfig,
+        protected Environment $environment,
         Translator $translator,
-        Log $log
+        protected Log $log
     ) {
         parent::__construct($translator);
         $this->formValuesSet = false;
         $this->submittedValues = [];
-
-        $this->acumulusApiClient = $acumulusApiClient;
-        $this->formHelper = $formHelper;
-        $this->checkAccount = $checkAccount;
-        $this->shopCapabilities = $shopCapabilities;
-        $this->acumulusConfig = $config;
-        $this->environment = $environment;
-        $this->log = $log;
         $this->fields = [];
 
-        $class = get_class($this);
+        $class = $this::class;
         $pos = strrpos($class, '\\');
         $class = $pos !== false ? substr($class, $pos + 1) : $class;
         $classParts = preg_split('/([[:upper:]][[:lower:]]+)/', $class, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
@@ -285,7 +269,7 @@ abstract class Form extends MessageCollection
      * @return string|int|float|bool|array|null
      *   The value for this form field or the empty string if not set.
      */
-    protected function getFormValue(string $name): float|int|bool|array|string|null
+    protected function getFormValue(string $name): string|int|float|bool|array|null
     {
         $this->setFormValues();
         return $this->formValues[$name] ?? '';
@@ -552,16 +536,16 @@ abstract class Form extends MessageCollection
     /**
      * Returns the Account fields status
      *
-     * @return null|bool|string
+     * @return bool|string|null
      *   - null: (some) credentials are empty
      *   - true: credentials are correct
      *   - false: credentials are incorrect and $returnMessage = false
      *   - string: credentials are incorrect and $returnMessage = true
      *
-     * @todo  $accountStatus is being too complex (null|bool|string) => refactor into a
+     * @todo  $accountStatus is being too complex (bool|string|null) => refactor into a
      *    small object/array
      */
-    protected function getAccountStatus(bool $returnMessage = false): null|bool|string
+    protected function getAccountStatus(bool $returnMessage = false): bool|string|null
     {
         return $this->checkAccount->getAccountStatus($returnMessage);
     }
@@ -714,9 +698,7 @@ abstract class Form extends MessageCollection
     {
         // Do add false and 0, but not an empty string, empty array or null.
         if ($value !== null && $value !== '' && $value !== []) {
-            if ($multiple === null) {
-                $multiple = is_array($value) || $attribute === 'class';
-            }
+            $multiple ??= is_array($value) || $attribute === 'class';
 
             if ($multiple) {
                 // Multiple values allowed: set or add, not overwriting.
@@ -789,7 +771,7 @@ abstract class Form extends MessageCollection
     /**
      * Returns the About block to add to this form.
      */
-    protected function getAboutBlock(null|bool|string $accountStatus): array
+    protected function getAboutBlock(bool|string|null $accountStatus): array
     {
         if ($this->aboutForm === null) {
             throw new RuntimeException('About block not available');

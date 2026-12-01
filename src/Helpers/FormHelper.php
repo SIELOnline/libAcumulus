@@ -31,9 +31,6 @@ class FormHelper
      * Name of the hidden meta-field.
      */
     public const Meta = 'meta';
-
-    protected Translator $translator;
-    protected Log $log;
     /**
      * @var object[]|null
      *   Metadata about the fields on the form.
@@ -45,10 +42,8 @@ class FormHelper
      */
     protected ?array $meta;
 
-    public function __construct(Translator $translator, Log $log)
+    public function __construct(protected Translator $translator, protected Log $log)
     {
-        $this->translator = $translator;
-        $this->log = $log;
         $this->meta = null;
     }
 

@@ -34,20 +34,16 @@ use function sprintf;
  */
 class AcumulusRequest
 {
-    protected Container $container;
-    protected Environment $environment;
-    protected Util $util;
-    protected string $userLanguage;
     protected ?string $uri = null;
     protected ?array $submit = null;
     protected ?HttpRequest $httpRequest = null;
 
-    public function __construct(Container $container, Environment $environment, Util $util, string $userLanguage)
-    {
-        $this->container = $container;
-        $this->environment = $environment;
-        $this->util = $util;
-        $this->userLanguage = $userLanguage;
+    public function __construct(
+        protected Container $container,
+        protected Environment $environment,
+        protected Util $util,
+        protected string $userLanguage
+    ) {
     }
 
     public function getUri(): ?string

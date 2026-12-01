@@ -86,11 +86,6 @@ class Completor
      *   A list of vat types that do not charge vat at all.
      */
     protected static array $zeroVatVatTypes = [Api::VatType_NationalReversed, Api::VatType_EuReversed, Api::VatType_RestOfWorld];
-    protected Config $config;
-    protected Translator $translator;
-    protected Log $log;
-    protected Acumulus $acumulusApiClient;
-    protected Countries $countries;
     protected InvoiceSendResult $result;
     protected Invoice $invoice;
     protected Source $source;
@@ -109,32 +104,22 @@ class Completor
      *   applicable.
      */
     protected array $possibleVatRates;
-    protected CompletorInvoiceLines $LineCompletor;
-    protected CompletorStrategyLines $strategyLineCompletor;
     /** @var (string|int)[][] */
     protected array $lineTotalsStates;
     /** @var array[] */
     protected array $vatRatesCache = [];
 
     public function __construct(
-        CompletorInvoiceLines $completorInvoiceLines,
-        CompletorStrategyLines $completorStrategyLines,
-        Countries $countries,
-        Acumulus $acumulusApiClient,
-        Config $config,
-        Translator $translator,
-        Log $log
+        protected CompletorInvoiceLines $LineCompletor,
+        protected CompletorStrategyLines $strategyLineCompletor,
+        protected Countries $countries,
+        protected Acumulus $acumulusApiClient,
+        protected Config $config,
+        protected Translator $translator,
+        protected Log $log
     ) {
-        $this->config = $config;
-        $this->log = $log;
-
-        $this->translator = $translator;
         $this->translator->add(new Translations());
-        $this->countries = $countries;
-        $this->acumulusApiClient = $acumulusApiClient;
-        $this->LineCompletor = $completorInvoiceLines;
         $this->LineCompletor->setCompletor($this);
-        $this->strategyLineCompletor = $completorStrategyLines;
     }
 
     /**
@@ -1201,10 +1186,8 @@ class Completor
                 // invoices, so we turn them into margin lines by adding a
                 // 'costPrice' of 0 and also setting 'unitPrice' to
                 // 'unitPriceInc'.
-                if (!isset($line->costPrice)) {
-                    // "Normal" line: set costPrice as 0.
-                    $line->costPrice = 0.0;
-                }
+                // If costPrice is not yet set, this is a "normal" line: set costPrice to 0.
+                $line->costPrice ??= 0.0;
                 // Add "marker" tag (for debug purposes) for this correction.
                 $line->metadataSet(Meta::RecalculateOldPrice, $line->unitPrice);
                 // Change 'unitPrice' tag to include VAT.

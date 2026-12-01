@@ -8,7 +8,6 @@ use RuntimeException;
 use Siel\Acumulus\Helpers\Container;
 
 use function function_exists;
-use function get_class;
 use function is_scalar;
 use function sprintf;
 
@@ -83,7 +82,7 @@ trait WrapperTrait
 
     public function getType(): string
     {
-        $class = get_class($this);
+        $class = $this::class;
         return substr($class, strrpos($class, '\\') + 1);
     }
 

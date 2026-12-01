@@ -36,8 +36,8 @@ class ConnectionHandlerTest extends TestCase
         static::assertNotSame($ch3, $ch4);
         static::assertSame(3, $connectionHandler->getCount());
 
-        // Test close.
-        $connectionHandler->close('https://www.example.com/example-resource');
+        // Test remove.
+        $connectionHandler->remove('https://www.example.com/example-resource');
         static::assertSame(2, $connectionHandler->getCount());
 
         // Other resources are not touched.

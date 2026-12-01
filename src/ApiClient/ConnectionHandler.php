@@ -13,12 +13,11 @@ use function is_array;
  * ConnectionHandler handles HTTP connections.
  *
  * This library uses Curl for the actual connections. Connections created by Curl can be
- * reused in subsequent requests (if {@see \curl_close()} was not called). This can
- * improve performance if multiple requests are made to the same server. The performance
- * gain will even be bigger for SSL connections! Therefore, during 1 PHP request, this
- * handler creates and keeps a curl handle per destination server. If a subsequent request
- * to the same server is executed, that handle can be reused, thereby preventing a new
- * connection set up.
+ * reused in subsequent requests. This can improve performance if multiple requests are
+ * made to the same server. The performance gain will even be bigger for SSL connections!
+ * Therefore, during 1 PHP request, this handler creates and keeps a curl handle per
+ * destination server. If a subsequent request to the same server is executed, that handle
+ * can be reused, thereby preventing a new connection being set up.
  */
 class ConnectionHandler
 {
@@ -50,16 +49,17 @@ class ConnectionHandler
     /**
      * Opens and returns a Curl handle for the given host.
      *
-     * Curl handles are stored for reuse, so do not curl_close() them after use.
+     * Curl handles are stored for reuse, so we do not remvoe() them after use.
      *
      * @param string $uri
-     *   The uri that will be executed. This will be used to:
-     *   - Determine the scheme, host and (optionally) port to see if there's
-     *     already an open connection to that host.
-     *   - set the CURLOPT_URL option.
+     *   The uri that will be executed. This will be used to determine the connection part
+     *   (scheme://host[:port]), to see if there is already an open connection for that
+     *   host.
+     *   It DOES NOT set the CURLOPT_URL option.
      *
      * @return CurlHandle
-     *   A, possibly already open, curl handle with the CURLOPT_URL option set to $uri.
+     *   A curl handle. This may be an already open curl handle for the given connection
+     *   part of $uri (scheme://host[:port]).
      *
      * @throws \RuntimeException
      *   curl_init() failed.
@@ -69,9 +69,9 @@ class ConnectionHandler
         // Determine the scheme://host[:port] part to get a handle for the host.
         $key = $this->getKey($uri);
 
-        if (empty($this->curlHandles[$key])) {
+        if (!isset($this->curlHandles[$key])) {
             $this->curlHandles[$key] = curl_init();
-            if (empty($this->curlHandles[$key])) {
+            if (!$this->curlHandles[$key]) {
                 unset($this->curlHandles[$key]);
                 throw new RuntimeException(__METHOD__ . "($uri): curl_init() failed");
             }
@@ -83,18 +83,13 @@ class ConnectionHandler
     }
 
     /**
-     * Closes a Curl handle and removes it from the set of Curl handles.
-     * Should only be used in case of errors or by the destructor.
+     * Removes a Curl handle from the set of Curl handles.
      *
-     * @param string $uri
+     * Should only be used in case of errors or by the destructor.
      */
-    public function close(string $uri): void
+    public function remove(string $uri): void
     {
-        $key = $this->getKey($uri);
-        if (isset($this->curlHandles[$key])) {
-            curl_close($this->curlHandles[$key]);
-            unset($this->curlHandles[$key]);
-        }
+        unset($this->curlHandles[$this->getKey($uri)]);
     }
 
     /**

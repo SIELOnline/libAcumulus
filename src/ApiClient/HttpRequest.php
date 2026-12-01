@@ -322,7 +322,7 @@ class HttpRequest
         $code = curl_errno($handle);
         /** @noinspection OffsetOperationsInspection */
         $message = sprintf('%s (curl: %s): %d - %s', $functionName, $curlVersion['version'] ?? 'unknown', $code, curl_error($handle));
-        $this->closeHandle();
+        $this->removeHandle();
         throw new RuntimeException($message, $code);
     }
 
@@ -339,12 +339,12 @@ class HttpRequest
     }
 
     /**
-     * Closes and deletes a failed Curl handle.
+     * Removes a failed Curl handle.
      *
      * This method is a wrapper around access to the ConnectionHandler.
      */
-    protected function closeHandle(): void
+    protected function removeHandle(): void
     {
-        ConnectionHandler::getInstance()->close($this->getUri());
+        ConnectionHandler::getInstance()->remove($this->getUri());
     }
 }

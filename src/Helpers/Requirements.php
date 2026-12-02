@@ -36,11 +36,17 @@ class Requirements
         } elseif (version_compare(phpversion(), '8.3', '<')) {
             $result['message_warning_req_php'] = 'PHP 8.2 is (almost) End-Of-Life. The minimally required PHP version for the Acumulus module will soon be raised to PHP 8.3. Start upgrading your PHP version now.';
         }
-        if (!extension_loaded('json')) {
-            $result['message_error_req_json'] = 'The JSON PHP extension needs to be activated on your server for the Acumulus module to be able to work with the json format.';
+        if (!extension_loaded('ctype')) {
+            $result['message_error_req_json'] = 'The ctype PHP extension needs to be activated on your server for the Acumulus module to be able to work.';
+        }
+        if (!extension_loaded('mbstring')) {
+            $result['message_error_req_json'] = 'The mbstring PHP extension needs to be activated on your server for the Acumulus module to be able to work with multi-byte characters.';
         }
         if (!extension_loaded('curl')) {
             $result['message_error_req_curl'] = 'The CURL PHP extension needs to be activated on your server for the Acumulus module to be able to connect with the Acumulus server.';
+        }
+        if (!extension_loaded('json')) {
+            $result['message_error_req_json'] = 'The JSON PHP extension needs to be activated on your server for the Acumulus module to be able to work with the json format.';
         }
         if (!extension_loaded('libxml')) {
             $result['message_error_req_libxml'] = 'The libxml extension needs to be activated on your server for the Acumulus module to be able to work with the XML format.';

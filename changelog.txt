@@ -3,13 +3,15 @@ Changelog Acumulus web shop extensions
 
 This file contains a historical overview of changes in our code.
 
-8.7.4 (2026-12-01) (MA|WC)
---------------------------
+8.7.4 (2026-12-02) (MA|WC|PS)
+-----------------------------
 Features:
 - WC: Use the version of our own plugin to add to JS and CSS file requests, to prevent
   cache issues.
 - ALL: We do no longer emit the alt address fields of a customer when that alt address
   equals the main address.
+- MA: updated to Magento 2.4.9.
+- ALL: PHP 8.5 compatability.
 
 Bugs:
 - WC(|ALL?): An invoice with variant/option lines could be sent as concept with the

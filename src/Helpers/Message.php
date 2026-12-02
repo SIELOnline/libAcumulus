@@ -7,9 +7,6 @@ namespace Siel\Acumulus\Helpers;
 use Stringable;
 use Throwable;
 
-use function assert;
-use function sprintf;
-
 /**
  * Class Message defines a - human-readable - message.
  *
@@ -162,19 +159,7 @@ class Message implements Stringable
      */
     protected function getSeverityText(): string
     {
-        switch ($this->getSeverity()) {
-            case Severity::Success:
-            case Severity::Log:
-            case Severity::Info:
-            case Severity::Notice:
-            case Severity::Warning:
-            case Severity::Error:
-            case Severity::Exception:
-            case Severity::Unknown:
-                return $this->t('severity_' . $this->getSeverity());
-            default:
-                assert(false, sprintf($this->t('severity_unknown'), $this->getSeverity()));
-        }
+        return $this->t('severity_' . $this->getSeverity());
     }
 
     /**

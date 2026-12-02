@@ -5,10 +5,10 @@ Note that this information will be updated regularly but will be out-of-date
 even faster. So the quick changelog here should give you an idea of the
 recentness of this information.
 
-Updates:
-- System requirements: valid for our version 8.7
-- Supported shops and versions: October 2025
-- Supported PHP versions: October 2025.
+Quick changelog:
+- System requirements: valid for our version 8.7.
+- Supported shops and versions: December 2025.
+- Supported PHP versions: December 2025.
 
 System Requirements
 -------------------
@@ -43,26 +43,26 @@ Notes:
 | ALL | All webshops.    |                          |                                     |
 | HS  | HikaShop (JOO)   | 6.1.0 (starter)          | >= 4.0.0                            |
 | JOO | Joomla (+ HS)    | 5.4.0                    | >= 4.2.5                            | 
-| MA  | Magento          | 2.4.8 (community)        | >= 2.4, 2.3 might still work        |
+| MA  | Magento          | 2.4.9 (community)        | >= 2.4, 2.3 might still work        |
 | OC  | OpenCart         | ~~3.0.3.9~~              | >= 3.0.3.9                          |
 |     |                  | 4.0.2.3                  | >= 4.0                              |
 | PS  | PrestaShop       | 9.2.0 (and 9.0.0)        | >= 8.1                              |
 | VM  | VirtueMart (JOO) | 4.4.4                    | >= 4.0.5                            |
 | JOO | Joomla (+ VM)    | 5.4.0                    | >= 4.2.5                            |
 | WHM | WHMCS            | 9.0.8                    | >= 9.0.8                            |
-| WC  | WooCommerce      | 11.2.1                   | >= 5.0 (9.1 for stock management!)  |
-|     | WordPress        | 7.1.4                    | >= 5.9 (earlier versions WILL fail) |
+| WC  | WooCommerce      | 11.3.1                   | >= 5.0 (9.1 for stock management!)  |
+|     | WordPress        | 7.1.5                    | >= 5.9 (earlier versions WILL fail) |
 
 Supported PHP versions
 ----------------------
 This is an overview of which PHP versions can be used with the supported shops.
 
 Notes:
-- PHP 8.5 and 8.6 has not yet been used in testing.
+- PHP 8.6 has not yet been used in testing.
 - Latest, or almost latest, point releases are used of the listed PHP versions.
 - WooCommerce is listed in combination with the WordPress version used at that moment.
-  Note that most warnings on PHP 8.4 came from other (popular) plugins, though WooCommerce
-  emitted also some warnings.
+  Note that most warnings on PHP 8.4+ come from other (popular) plugins, though
+  WooCommerce itself also emitted some warnings.
 - Other installed plugins/modules may not have been updated to the latest PHP version as
   supported by the shop or our plugin, or may already require a newer version than the
   shop does. This table cannot keep track of that.
@@ -77,13 +77,13 @@ Notes:
 | Tag | Shop Version      | 8.2 | 8.3 | 8.4 | 8.5 | Remarks                                       |
 |-----|-------------------|-----|-----|-----|-----|-----------------------------------------------|
 | JOO | 4.4.6             | ❓   | ❓   | ❓   | ❓  |                                               |
-| JOO | 5.4               | ✅   | ✅   | ❌   | ❓  | Warnings on PHP 8.4 (Implicit nullable types) |
+| JOO | 5.4               | ✅   | ✅   | ❌   | ❓  | Warnings on PHP8.4+ (Implicit nullable types) |
 | HS  | 6.1.0 (starter)   | ✅   | ✅   | ❌   | ❓  |                                               |
-| MA  | 2.4.6 (community) | ✅   | ✅   | ✅   | ❓  |                                               |
+| MA  | 2.4.9 (community) | ✅   | ✅   | ✅   | ✅  |                                               |
 | OC  | ~~3.0.3.9~~       | ❌   | ❌   | ❌   | ❓  | 3.0.3.9 is said to be compatible with PHP 8.1 |
 |     | 4.0.2.3           | ❓   | ❓   | ❓   | ❓  |                                               |
 |     | 4.1.0.3           | ✅   | ✅   | ❓   | ❓  |                                               |
 | PS  | 9.2               | ✅   | ✅   | ✅   | ✅  |  |
-| VM  | 4.4.8             | ✅   | ✅   | ✅   | ❓  | Warnings on PHP 8.4 (Implicit nullable types) |
+| VM  | 4.4.8             | ✅   | ✅   | ✅   | ❓  | Warnings on PHP8.4+ (Implicit nullable types) |
 | WHM | 9.0.8             | ✅   | ✅   | ✅   | ❓  |
-| WC  | 10.3.3            | ✅   | ✅   | ✅   | ❓  | Warnings on PHP 8.4 (Implicit nullable types) |
+| WC  | 10.3.3            | ✅   | ✅   | ✅   | ✅  | Warnings on PHP8.4+ (Implicit nullable types) |

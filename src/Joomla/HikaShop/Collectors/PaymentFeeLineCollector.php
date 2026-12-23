@@ -52,10 +52,10 @@ class PaymentFeeLineCollector extends LineCollector
         $line->quantity = 1;
         $line->unitPrice = $paymentEx;
         $line->metadataSet(Meta::VatAmount, $paymentVat);
-        $line->metadataSet(Meta::PrecisionUnitPrice, $this->precision);
-        $line->metadataSet(Meta::PrecisionVatAmount, $this->precision);
+        $line->metadataSet(Meta::PrecisionUnitPrice, static::$precision);
+        $line->metadataSet(Meta::PrecisionVatAmount, static::$precision);
         $line->metadataSet(Meta::UnitPriceInc, $paymentInc);
-        $line->metadataSet(Meta::PrecisionUnitPriceInc, $this->precision);
+        $line->metadataSet(Meta::PrecisionUnitPriceInc, static::$precision);
         $line->metadataSet(Meta::RecalculatePrice, $recalculatePrice);
 
         // Add vat lookup meta data.

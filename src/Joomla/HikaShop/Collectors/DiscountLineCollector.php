@@ -76,11 +76,11 @@ class DiscountLineCollector extends LineCollector
         $line->quantity = 1;
         $line->unitPrice = -$discountEx;
 
-        $line->metadataSet(Meta::PrecisionUnitPrice, $this->precision);
+        $line->metadataSet(Meta::PrecisionUnitPrice, static::$precision);
         $line->metadataSet(Meta::VatAmount, -$discountVat);
-        $line->metadataSet(Meta::PrecisionVatAmount, $this->precision);
+        $line->metadataSet(Meta::PrecisionVatAmount, static::$precision);
         $line->metadataSet(Meta::UnitPriceInc, -$discountInc);
-        $line->metadataSet(Meta::PrecisionUnitPriceInc, $this->precision);
+        $line->metadataSet(Meta::PrecisionUnitPriceInc, static::$precision);
         $line->metadataSet(Meta::RecalculatePrice, $recalculatePrice);
         $line->metadataSet(Meta::StrategySplit, true);
     }

@@ -181,7 +181,7 @@ class InvoiceCollector extends Collector
         // Retrieve info objects: we will create 1 line per object.
         $infos = $source->$getInfosMethod();
         if (count($infos) === 0) {
-            // No info objet => no lines to create: return early, because otherwise we
+            // No info object => no lines to create: return early, because otherwise we
             // might try to instantiate an abstract Collector.
             return;
         }
@@ -189,8 +189,8 @@ class InvoiceCollector extends Collector
         /** @var \Siel\Acumulus\Collectors\LineCollector $lineCollector */
         $lineCollector = $this->getContainer()->getCollector(DataType::Line, $lineType);
         $lineMappings = $this->getMappings()->getFor($lineType);
-        // Will result in something like shippingInfo, paymentFeeInfo, etc. OR just 'item'
-        // for item lines.
+        // $lineInfoName will become something like shippingInfo, paymentFeeInfo, etc,
+        // OR just 'item' for item lines.
         $lineInfoName = $getInfosMethod;
         if (str_starts_with($lineInfoName, 'get')) {
             $lineInfoName = substr($lineInfoName, strlen('get'));

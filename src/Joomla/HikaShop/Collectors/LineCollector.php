@@ -17,7 +17,7 @@ class LineCollector extends BaseLineCollector
     /**
      * Precision of amounts stored in HS. In HS you can enter either the price
      * inc or ex vat. The other amount will be calculated and stored with 5
-     * digits precision. So 0.0001 is on the pessimistic side.
+     * digits precision. So 0.0002 is on the pessimistic side.
      */
-    protected float $precision = 0.0002;
+    public static float $precision = 0.0002;
 }

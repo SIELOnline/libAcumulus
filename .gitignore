@@ -11,5 +11,8 @@ composer.lock
 **/Data/**/*.latest.*
 .phpunit.result.cache
 
+# Local files used for refactoring or other processes.
+rector.php
+
 # Local files without importance
 todo.txt

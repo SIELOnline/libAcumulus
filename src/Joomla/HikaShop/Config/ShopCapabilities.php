@@ -17,6 +17,7 @@ use Siel\Acumulus\Fld;
 use Siel\Acumulus\Invoice\Source;
 use Siel\Acumulus\Joomla\Config\ShopCapabilities as ShopCapabilitiesBase;
 use Siel\Acumulus\Config\Config;
+use Siel\Acumulus\Joomla\HikaShop\Collectors\LineCollector;
 use Siel\Acumulus\Meta;
 
 /**
@@ -84,7 +85,13 @@ class ShopCapabilities extends ShopCapabilitiesBase
             LineType::Item => [
                 Fld::ItemNumber => '[item::getShopObject()::order_product_code]',
                 Fld::Product => '[item::getShopObject()::order_product_name]',
+                Fld::UnitPrice => '[item::getShopObject()::order_product_price]',
+                Meta::PrecisionUnitPrice => LineCollector::$precision,
                 Fld::Quantity => '[item::getShopObject()::order_product_quantity]',
+                Meta::VatAmount => '[item::getShopObject()::order_product_tax]',
+                Meta::PrecisionVatAmount => LineCollector::$precision,
+                Meta::LineAmount => '[item::getShopObject()::order_product_total_price_no_vat]',
+                Meta::LineAmountInc => '[item::getShopObject()::order_product_total_price]',
                 Meta::ProductId => '[item::getShopObject()::product_id]',
             ],
         ];

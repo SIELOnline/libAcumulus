@@ -47,7 +47,6 @@ class ItemLineCollector extends LineCollector
      *   An item line with the mapped fields filled in.
      *
      * @throws \Exception
-     * @noinspection PhpFunctionCyclomaticComplexityInspection
      */
     protected function collectItemLine(Line $line, PropertySources $propertySources): void
     {
@@ -61,18 +60,11 @@ class ItemLineCollector extends LineCollector
         $item = $propertySources['item'];
         $shopItem = $item->getShopObject();
 
-        // Remove html with variant info from product name, we'll add that later
+        // Remove HTML with variant info from product name, we'll add that later
         // using children lines.
         if (isset($line->product) && ($pos = strpos($line->product, '<span')) !== false) {
             $line->product = substr($line->product, 0, $pos);
         }
-
-        $productPriceEx = (float) $shopItem->order_product_price;
-        $productVat = (float) $shopItem->order_product_tax;
-
-        $line->unitPrice = $productPriceEx;
-        $line->metadataSet(Meta::LineAmount, $shopItem->order_product_total_price_no_vat);
-        $line->metadataSet(Meta::LineAmountInc, $shopItem->order_product_total_price);
 
         // Try to get the exact vat rate from the order-product info.
         // Note that this info remains correct when rates are changed as this
@@ -82,22 +74,14 @@ class ItemLineCollector extends LineCollector
                 $productVatInfo = reset($shopItem->order_product_tax_info);
                 if (isset($productVatInfo->tax_rate)) {
                     $vatRate = $productVatInfo->tax_rate;
+                    $line->vatRate = 100.0 * $vatRate;
+                    $line->metadataSet(Meta::VatRateSource, VatRateSource::Collector_Logic);
                 }
             } elseif (count($shopItem->order_product_tax_info) === 0) {
                 $line->metadataSet(Meta::VatClassId, Config::VatClass_Null);
             } else {
                 $line->addMessage('Cumulative vat rates applied: unknown in NL');
             }
-        }
-
-        if (isset($vatRate)) {
-            $line->vatRate = 100.0 * $vatRate;
-            $line->metadataSet(Meta::VatAmount, $productVat);
-            $line->metadataSet(Meta::VatRateSource, VatRateSource::Mapped);
-        } else {
-            $line->metadataSet(Meta::VatAmount, $productVat);
-            $line->metadataSet(Meta::PrecisionUnitPrice, $this->precision);
-            $line->metadataSet(Meta::PrecisionVatAmount, $this->precision);
         }
 
         // Add vat class meta data.
@@ -154,6 +138,7 @@ class ItemLineCollector extends LineCollector
         }
 
         // Add variant info.
+        /** @noinspection MissingIssetImplementationInspection */
         if (!empty($shopItem->order_product_options)) {
             $this->addVariantLines($line, $shopItem);
         }

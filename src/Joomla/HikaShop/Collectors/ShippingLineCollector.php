@@ -85,9 +85,9 @@ class ShippingLineCollector extends LineCollector
         /** @var \Siel\Acumulus\Invoice\Source $source */
         $source = $propertySources['source'];
         $order = $source->getShopObject();
-        /** @var object $shippingInfo */
-        $shippingInfo = $propertySources['shippingLineInfo'] ?? null;
-        /** @var string $key */
+        /** @var object|null $shippingInfo */
+        $shippingInfo = $propertySources['shippingLineInfo'];
+        /** @var string|int $key only a string when %shippingInfo is null */
         $key = $propertySources['key'];
 
         if ($shippingInfo === null) {

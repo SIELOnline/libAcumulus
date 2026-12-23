@@ -94,6 +94,25 @@ class ShopCapabilities extends ShopCapabilitiesBase
                 Meta::LineAmountInc => '[item::getShopObject()::order_product_total_price]',
                 Meta::ProductId => '[item::getShopObject()::product_id]',
             ],
+            LineType::PaymentFee => [
+                Fld::Product => $this->t('payment_costs'),
+                Fld::Quantity => 1,
+                Meta::UnitPriceInc => '[source::getShopObject()::order_payment_price]',
+                Meta::PrecisionUnitPriceInc => LineCollector::$precision,
+                Meta::VatAmount => '[source::getShopObject()::order_payment_tax]',
+                Meta::PrecisionVatAmount => LineCollector::$precision,
+                Meta::RecalculatePrice => Fld::UnitPrice,
+            ],
+            LineType::Discount => [
+                Fld::Product => $this->t('discount'),
+                Fld::Quantity => 1,
+                Meta::UnitPriceInc => '[-sign*source::getShopObject()::order_discount_price]',
+                Meta::PrecisionUnitPriceInc => LineCollector::$precision,
+                Meta::VatAmount => '[-sign*source::getShopObject()::order_discount_tax]',
+                Meta::PrecisionVatAmount => LineCollector::$precision,
+                Meta::RecalculatePrice => Fld::UnitPrice,
+                Meta::StrategySplit => true,
+            ],
         ];
     }
 

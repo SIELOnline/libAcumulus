@@ -221,10 +221,8 @@ class Source extends BaseSource
         $order = $this->getShopObject();
         if (Number::isZero($order->order_shipping_price)) {
             // Free (or no) shipping: do not add on a credit note.
-            $shippingInfos[] = null;
-        } elseif (empty($order->order_shipping_params)
-            || count($order->order_shipping_params->prices) === 0
-        ) {
+            $shippingInfos = [null];
+        } elseif (count($order->order_shipping_params?->prices ?? []) === 0) {
             // If the property order_shipping_params is "empty" (no info to
             // extract from), we use the order_shipping_* properties at the
             // order level.

@@ -7,8 +7,6 @@ namespace Siel\Acumulus\Joomla\HikaShop\Collectors;
 use Siel\Acumulus\Collectors\PropertySources;
 use Siel\Acumulus\Data\AcumulusObject;
 use Siel\Acumulus\Data\Line;
-use Siel\Acumulus\Fld;
-use Siel\Acumulus\Meta;
 
 /**
  * DiscountLineCollector contains HikaShop specific {@see LineType::Discount} collecting
@@ -58,30 +56,10 @@ class DiscountLineCollector extends LineCollector
      */
     protected function collectDiscountLine(Line $line, PropertySources $propertySources): void
     {
-        // Set some often used variables.
         /** @var \Siel\Acumulus\Invoice\Source $source */
         $source = $propertySources['source'];
-        $order = $source->getShopObject();
-
-        $discountInc = (float) $order->order_discount_price;
-        $discountVat = (float) $order->order_discount_tax;
-        $discountEx = $discountInc - $discountVat;
-        $recalculatePrice = Fld::UnitPrice;
-
-        $description = empty($order->order_discount_code)
-            ? $this->t('discount')
-            : $this->t('discount_code') . ' ' . $order->order_discount_code;
-
-        $line->product = $description;
-        $line->quantity = 1;
-        $line->unitPrice = -$discountEx;
-
-        $line->metadataSet(Meta::PrecisionUnitPrice, static::$precision);
-        $line->metadataSet(Meta::VatAmount, -$discountVat);
-        $line->metadataSet(Meta::PrecisionVatAmount, static::$precision);
-        $line->metadataSet(Meta::UnitPriceInc, -$discountInc);
-        $line->metadataSet(Meta::PrecisionUnitPriceInc, static::$precision);
-        $line->metadataSet(Meta::RecalculatePrice, $recalculatePrice);
-        $line->metadataSet(Meta::StrategySplit, true);
+        if ($source->getShopObject()->order_discount_code !== '') {
+            $line->product = $this->t('discount_code') . ' ' . $source->getShopObject()->order_discount_code;
+        }
     }
 }
